@@ -1,5 +1,5 @@
 // ============================================================================
-// LAZY MOCHI — SHARED APPLICATION LOGIC & CLOUD SYNC (app.js)
+// LAZY MOCHI — SHARED APPLICATION LOGIC, CLOUD SYNC & REAL-TIME NOTIFICATIONS
 // Powers: index.html, updates.html, genres.html, rankings.html,
 //         novel.html, reader.html, and admin.html
 // ============================================================================
@@ -7,24 +7,31 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import {
   getAuth,
-  setPersistence,
   browserLocalPersistence,
-  onAuthStateChanged,
+  setPersistence,
+  signInAnonymously,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  updateProfile,
   signOut,
-  signInAnonymously,
-  updateProfile
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 import {
   getFirestore,
+  collection,
   doc,
   setDoc,
   getDoc,
+  getDocs,
+  updateDoc,
   deleteDoc,
-  collection,
-  addDoc,
-  onSnapshot
+  onSnapshot,
+  increment,
+  arrayUnion,
+  arrayRemove,
+  query,
+  orderBy,
+  limit
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
 // ==================== 1. FIREBASE & ADMIN CONFIGURATION ====================
@@ -56,6 +63,7 @@ let unsubscribeStats = null;
 let unsubscribeComments = null;
 let unsubscribeCatalog = null;
 let unsubscribeGenres = null;
+let unsubscribeReleaseFeed = null;
 
 let liveNovelStats = {};
 let liveChapterComments = [];
@@ -73,7 +81,6 @@ try {
 const STATIC_NOVELS = [];
 let NOVELS = [...STATIC_NOVELS];
 const TRENDING_RANKINGS = [];
-const NOTIFICATIONS = [];
 
 const DEFAULT_SITE_GENRES = [
   "Xianxia/Wuxia",
@@ -117,6 +124,7 @@ let readerState = {
   novelId: null,
   chapterIndex: 0,
   fontSize: 18,
+  lineHeight: 1.8,
   showGlossary: true
 };
 
@@ -125,7 +133,17 @@ let genresPageActiveTag = "All";
 let rankingsPageTab = "views";
 let hasRecordedPageView = false;
 
+// Real-Time Notification State
+let releaseFeedItems = [];
+let readNotifIds = new Set();
+let notifFilterTab = "bookshelf"; // 'bookshelf' | 'all'
+let initialReleaseSnapshotDone = false;
+const knownReleaseIds = new Set();
+
 const AUTH_CACHE_KEY = "lazy_mochi_auth_cache";
+const RELEASE_FEED_CACHE_KEY = "lazy_mochi_release_feed";
+const READ_NOTIFS_CACHE_KEY = "lazy_mochi_read_notifs";
+const NOTIF_TAB_CACHE_KEY = "lazy_mochi_notif_tab";
 
 // ==================== 3. AUTH CACHE, ADMIN CHECK & HELPERS ====================
 function saveAuthCache(userObj) {
@@ -185,8 +203,25 @@ function getNovelUrl(novelId) {
   return `novel.html?id=${encodeURIComponent(novelId)}`;
 }
 
-function getReaderUrl(novelId, chapterIndex = 0) {
-  return `reader.html?novel=${encodeURIComponent(novelId)}&ch=${encodeURIComponent(chapterIndex)}`;
+function getReaderUrl(novelId, chapterIndex = 0, chapterNum = null) {
+  if (chapterNum !== null && chapterNum !== undefined) {
+    return `reader.html?id=${encodeURIComponent(novelId)}&novel=${encodeURIComponent(novelId)}&ch=${encodeURIComponent(chapterIndex)}&num=${encodeURIComponent(chapterNum)}`;
+  }
+  return `reader.html?id=${encodeURIComponent(novelId)}&novel=${encodeURIComponent(novelId)}&ch=${encodeURIComponent(chapterIndex)}`;
+}
+
+function formatRelativeTime(timestamp) {
+  const ts = Number(timestamp || 0);
+  if (!ts) return "Just now";
+  const diffSec = Math.max(1, Math.floor((Date.now() - ts) / 1000));
+  if (diffSec < 60) return "Just now";
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return `${diffHr}h ago`;
+  const diffDay = Math.floor(diffHr / 24);
+  if (diffDay < 7) return `${diffDay}d ago`;
+  return new Date(ts).toLocaleDateString([], { month: "short", day: "numeric" });
 }
 
 function showToast(message) {
@@ -308,15 +343,14 @@ async function incrementNovelView(novelId) {
     ratingCount: 0,
     userRatings: {}
   };
-  const updated = {
+  liveNovelStats[key] = {
     ...current,
     views: Number(current.views || 0) + 1
   };
-  liveNovelStats[key] = updated;
 
   try {
     const statRef = doc(db, "artifacts", appId, "public", "data", "novelStats", key);
-    await setDoc(statRef, updated, { merge: true });
+    await setDoc(statRef, { views: increment(1) }, { merge: true });
   } catch (err) {
     console.error("Failed to update view count:", err);
   }
@@ -373,7 +407,430 @@ async function rateNovel(novelId, stars) {
   }
 }
 
-// ==================== 6. HOME PAGE: FEATURED CAROUSEL ====================
+// ==================== 6. REAL-TIME CHAPTER RELEASE NOTIFICATIONS ====================
+function loadLocalReleaseFeed() {
+  try {
+    const raw = localStorage.getItem(RELEASE_FEED_CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        releaseFeedItems = parsed;
+      }
+    }
+  } catch (e) {}
+
+  try {
+    const rawRead = localStorage.getItem(READ_NOTIFS_CACHE_KEY);
+    if (rawRead) {
+      const parsedRead = JSON.parse(rawRead);
+      if (Array.isArray(parsedRead)) {
+        readNotifIds = new Set(parsedRead.map(String));
+      }
+    }
+  } catch (e) {}
+
+  try {
+    const savedTab = localStorage.getItem(NOTIF_TAB_CACHE_KEY);
+    if (savedTab === "all" || savedTab === "bookshelf") {
+      notifFilterTab = savedTab;
+    }
+  } catch (e) {}
+}
+
+function saveLocalReleaseFeed() {
+  try {
+    localStorage.setItem(
+      RELEASE_FEED_CACHE_KEY,
+      JSON.stringify(releaseFeedItems.slice(0, 40))
+    );
+  } catch (e) {}
+}
+
+function saveLocalReadNotifs() {
+  try {
+    localStorage.setItem(
+      READ_NOTIFS_CACHE_KEY,
+      JSON.stringify(Array.from(readNotifIds).slice(-200))
+    );
+  } catch (e) {}
+}
+
+async function recordChapterReleaseEvent({ novel, chapterNum, chapterTitle, batchCount = 1 }) {
+  if (!novel) return;
+  const releaseId = `rel_${novel.id}_${chapterNum}_${Date.now()}`;
+  const entry = {
+    id: releaseId,
+    novelId: String(novel.id),
+    novelTitle: novel.title || "Untitled Series",
+    chapterNum: Number(chapterNum || 1),
+    chapterTitle: chapterTitle || `Chapter ${chapterNum}`,
+    batchCount: Number(batchCount || 1),
+    createdAt: Date.now()
+  };
+
+  knownReleaseIds.add(entry.id);
+  releaseFeedItems = [entry, ...releaseFeedItems.filter(r => r.id !== entry.id)].slice(0, 40);
+  saveLocalReleaseFeed();
+  renderNotifications();
+
+  if (db && activeAuthUser) {
+    try {
+      const relRef = doc(db, "artifacts", appId, "public", "data", "releaseFeed", entry.id);
+      await setDoc(relRef, entry, { merge: true });
+    } catch (err) {
+      console.error("Failed to write releaseFeed notification:", err);
+    }
+  }
+}
+
+function triggerBrowserPopUpAlert(releaseItem) {
+  if (typeof window === "undefined" || !("Notification" in window)) return;
+  if (Notification.permission !== "granted") return;
+
+  const novel = NOVELS.find(n => String(n.id) === String(releaseItem.novelId));
+  const titleText =
+    releaseItem.batchCount > 1
+      ? `${releaseItem.novelTitle} (+${releaseItem.batchCount} New Chapters)`
+      : `${releaseItem.novelTitle} — New Chapter`;
+  const bodyText =
+    releaseItem.batchCount > 1
+      ? `Latest: ${releaseItem.chapterTitle} • Tap to read on Lazy Mochi`
+      : `${releaseItem.chapterTitle} is now available!`;
+
+  try {
+    const popup = new Notification(titleText, {
+      body: bodyText,
+      tag: releaseItem.id
+    });
+    popup.onclick = () => {
+      window.focus();
+      openNotificationRelease(releaseItem.id, releaseItem.novelId, releaseItem.chapterNum);
+      popup.close();
+    };
+  } catch (err) {
+    console.warn("Browser notification popup warning:", err);
+  }
+}
+
+async function requestBrowserNotificationPermission() {
+  if (typeof window === "undefined" || !("Notification" in window)) {
+    showToast("Your browser does not support pop-up desktop notifications.");
+    return;
+  }
+
+  if (Notification.permission === "granted") {
+    showToast("Browser pop-up alerts are already active 🔔");
+    renderNotifications();
+    return;
+  }
+
+  if (Notification.permission === "denied") {
+    showToast("Notifications are blocked in browser site settings. Please allow them in your address bar.");
+    renderNotifications();
+    return;
+  }
+
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm === "granted") {
+      showToast("Browser pop-up alerts enabled! 🔔");
+      new Notification("Lazy Mochi Alerts Active", {
+        body: "You'll receive pop-up alerts whenever new chapters drop!"
+      });
+    } else {
+      showToast("Pop-up alerts were not enabled.");
+    }
+    renderNotifications();
+  } catch (err) {
+    console.error("Notification permission error:", err);
+  }
+}
+
+function startReleaseFeedListener() {
+  if (!db || !activeAuthUser) return;
+  if (unsubscribeReleaseFeed) unsubscribeReleaseFeed();
+
+  const feedCol = collection(db, "artifacts", appId, "public", "data", "releaseFeed");
+  const feedQuery = query(feedCol, orderBy("createdAt", "desc"), limit(30));
+
+  unsubscribeReleaseFeed = onSnapshot(
+    feedQuery,
+    snapshot => {
+      const cloudItems = [];
+      snapshot.forEach(docSnap => {
+        const data = docSnap.data();
+        cloudItems.push({ id: docSnap.id, ...data });
+      });
+
+      const cloudIds = new Set(cloudItems.map(item => String(item.id)));
+      const localOnly = releaseFeedItems.filter(item => !cloudIds.has(String(item.id)));
+      const merged = [...cloudItems, ...localOnly]
+        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
+        .slice(0, 40);
+
+      if (!initialReleaseSnapshotDone) {
+        merged.forEach(item => knownReleaseIds.add(String(item.id)));
+        initialReleaseSnapshotDone = true;
+      } else {
+        for (const item of merged) {
+          const itemId = String(item.id);
+          if (!knownReleaseIds.has(itemId)) {
+            knownReleaseIds.add(itemId);
+            const isBookmarked = bookshelf.some(id => String(id) === String(item.novelId));
+            if (isBookmarked || notifFilterTab === "all") {
+              triggerBrowserPopUpAlert(item);
+            }
+          }
+        }
+      }
+
+      releaseFeedItems = merged;
+      saveLocalReleaseFeed();
+      renderNotifications();
+    },
+    err => console.error("Release feed listener error:", err)
+  );
+}
+
+function ensureNavbarNotificationBell() {
+  const loginBtn = document.getElementById("loginBtn");
+  if (!loginBtn || !loginBtn.parentElement) return;
+
+  // Avoid duplicate injection if a page already includes #notifDropdown
+  if (document.getElementById("notifDropdown")) return;
+
+  const wrapper = document.createElement("div");
+  wrapper.id = "notifBellWrapper";
+  wrapper.className = "relative";
+  wrapper.innerHTML = `
+    <button
+      id="notifBellBtn"
+      type="button"
+      onclick="toggleNotifications()"
+      aria-label="Chapter Release Notifications"
+      class="p-2 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] text-[#5A4F49] dark:text-[#C5BDB6] transition-colors relative"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 1 1-6 0v-1m6 0H9" />
+      </svg>
+      <span id="notifDot" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#E57A63] text-white text-[9.5px] font-extrabold flex items-center justify-center shadow-2xs">0</span>
+    </button>
+    <div
+      id="notifDropdown"
+      class="hidden absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-[#1F1C24] border border-[#EFE4D8] dark:border-[#322C38] shadow-xl p-3.5 z-50"
+    >
+      <div id="notifList" class="space-y-2 text-xs"></div>
+    </div>
+  `;
+
+  loginBtn.parentElement.insertBefore(wrapper, loginBtn);
+
+  // Close dropdown when clicking outside
+  document.addEventListener("click", evt => {
+    const dd = document.getElementById("notifDropdown");
+    const bellWrap = document.getElementById("notifBellWrapper") || (dd && dd.parentElement);
+    if (dd && !dd.classList.contains("hidden") && bellWrap && !bellWrap.contains(evt.target)) {
+      dd.classList.add("hidden");
+    }
+  });
+}
+
+function getRelevantNotifications() {
+  const shelfSet = new Set(bookshelf.map(id => String(id)));
+  const relevant =
+    notifFilterTab === "bookshelf"
+      ? releaseFeedItems.filter(item => shelfSet.has(String(item.novelId)))
+      : releaseFeedItems;
+  return relevant;
+}
+
+function setNotifFilterTab(tab) {
+  notifFilterTab = tab === "all" ? "all" : "bookshelf";
+  try {
+    localStorage.setItem(NOTIF_TAB_CACHE_KEY, notifFilterTab);
+  } catch (e) {}
+  renderNotifications();
+}
+
+async function openNotificationRelease(notifId, novelId, chapterNum) {
+  if (notifId) {
+    readNotifIds.add(String(notifId));
+    saveLocalReadNotifs();
+    renderNotifications();
+    saveUserProfileToCloud();
+  }
+
+  const novel = NOVELS.find(n => String(n.id) === String(novelId));
+  let chapterIndex = 0;
+  if (novel && Array.isArray(novel.chapters)) {
+    const foundIdx = novel.chapters.findIndex(c => Number(c.num) === Number(chapterNum));
+    chapterIndex = foundIdx !== -1 ? foundIdx : Math.max(0, novel.chapters.length - 1);
+  }
+
+  window.location.href = getReaderUrl(novelId, chapterIndex, chapterNum);
+}
+
+async function markNotifsRead() {
+  const items = getRelevantNotifications();
+  items.forEach(item => readNotifIds.add(String(item.id)));
+  saveLocalReadNotifs();
+  renderNotifications();
+  showToast("All notifications marked as read ✓");
+  await saveUserProfileToCloud();
+}
+
+function renderNotifications() {
+  ensureNavbarNotificationBell();
+
+  const notifDot = document.getElementById("notifDot");
+  const notifList = document.getElementById("notifList");
+
+  const shelfSet = new Set(bookshelf.map(id => String(id)));
+  const unreadForBadge = releaseFeedItems.filter(item => {
+    const isUnread = !readNotifIds.has(String(item.id));
+    if (!isUnread) return false;
+    return shelfSet.size > 0 ? shelfSet.has(String(item.novelId)) : true;
+  });
+
+  if (notifDot) {
+    if (unreadForBadge.length > 0) {
+      notifDot.classList.remove("hidden");
+      notifDot.textContent = unreadForBadge.length > 9 ? "9+" : String(unreadForBadge.length);
+    } else {
+      notifDot.classList.add("hidden");
+    }
+  }
+
+  if (!notifList) return;
+
+  // Normalize parent container header if index.html had a static header above #notifList
+  const dropdownEl = document.getElementById("notifDropdown");
+  if (dropdownEl) {
+    dropdownEl.classList.remove("w-72");
+    dropdownEl.classList.add("w-80", "sm:w-96");
+    const staticHeader = dropdownEl.firstElementChild;
+    if (staticHeader && staticHeader.id !== "notifList") {
+      staticHeader.classList.add("hidden");
+    }
+  }
+
+  const displayedItems = getRelevantNotifications();
+  const browserPerm =
+    typeof window !== "undefined" && "Notification" in window
+      ? Notification.permission
+      : "unsupported";
+
+  const alertBannerHtml =
+    browserPerm === "granted"
+      ? `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10.5px] font-semibold">
+           <span>🔔 Browser Pop-up Alerts: ON</span>
+           <span>Live</span>
+         </div>`
+      : browserPerm === "default"
+      ? `<button type="button" onclick="requestBrowserNotificationPermission()" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-[#FCECE3] dark:bg-[#31262B] text-[#E57A63] hover:bg-[#E57A63] hover:text-white text-[10.5px] font-bold transition-colors">
+           <span>🔔 Enable Browser Pop-up Alerts</span>
+           <span>Turn On →</span>
+         </button>`
+      : "";
+
+  const headerHtml = `
+    <div class="space-y-2 pb-2 border-b border-[#EFE4D8] dark:border-[#2E2934]">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-extrabold text-[#2A2320] dark:text-white">Chapter Release Alerts</span>
+        <button type="button" onclick="markNotifsRead()" class="text-[11px] font-semibold text-[#E57A63] hover:underline">Mark all read</button>
+      </div>
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] text-[11px] font-bold">
+        <button
+          type="button"
+          onclick="setNotifFilterTab('bookshelf')"
+          class="py-1 rounded-lg transition-colors ${
+            notifFilterTab === "bookshelf"
+              ? "bg-[#E57A63] text-white shadow-2xs"
+              : "text-[#6E625B] dark:text-[#B5ADA6] hover:text-[#E57A63]"
+          }"
+        >My Bookshelf (${shelfSet.size})</button>
+        <button
+          type="button"
+          onclick="setNotifFilterTab('all')"
+          class="py-1 rounded-lg transition-colors ${
+            notifFilterTab === "all"
+              ? "bg-[#E57A63] text-white shadow-2xs"
+              : "text-[#6E625B] dark:text-[#B5ADA6] hover:text-[#E57A63]"
+          }"
+        >All Releases (${releaseFeedItems.length})</button>
+      </div>
+      ${alertBannerHtml}
+    </div>
+  `;
+
+  if (displayedItems.length === 0) {
+    const emptyMsg =
+      notifFilterTab === "bookshelf"
+        ? shelfSet.size === 0
+          ? `Your bookshelf is empty. Bookmark a series or switch to <strong>All Releases</strong> to see every new chapter!`
+          : `No new chapter releases for your bookmarked series yet.`
+        : `No chapter releases recorded yet. New chapters published in Admin Studio will appear here live!`;
+
+    notifList.innerHTML = `
+      ${headerHtml}
+      <div class="py-5 px-2 text-center space-y-1.5 text-[11px] text-[#7B6F67] dark:text-[#A39A93]">
+        <div class="flex justify-center">${getMochiCatSvg("w-11 h-8")}</div>
+        <p class="leading-relaxed">${emptyMsg}</p>
+      </div>
+    `;
+    return;
+  }
+
+  const itemsHtml = displayedItems.slice(0, 15).map(item => {
+    const isUnread = !readNotifIds.has(String(item.id));
+    const novel = NOVELS.find(n => String(n.id) === String(item.novelId));
+    const safeId = escapeHtml(item.id);
+    const safeNovelId = escapeHtml(item.novelId);
+    const batchLabel =
+      Number(item.batchCount || 1) > 1
+        ? `<span class="px-1.5 py-0.2 rounded bg-[#E57A63]/15 text-[#E57A63] text-[9.5px] font-bold">+${item.batchCount} ch.</span>`
+        : "";
+
+    return `
+      <button
+        type="button"
+        onclick="openNotificationRelease('${safeId}', '${safeNovelId}', ${Number(item.chapterNum || 1)})"
+        class="w-full text-left flex items-center gap-2.5 p-2 rounded-xl border transition-colors ${
+          isUnread
+            ? "bg-[#FCECE3]/65 dark:bg-[#31252B]/70 border-[#F2D2C2] dark:border-[#46333D]"
+            : "bg-[#FDF9F3] dark:bg-[#26222B] border-[#EFE4D8] dark:border-[#342F3B] opacity-80"
+        } hover:border-[#E57A63]"
+      >
+        <div class="w-9 h-12 rounded-lg overflow-hidden shrink-0 border border-[#EFE4D8] dark:border-[#342F3B]">
+          ${novel ? renderCoverVisual(novel) : `<div class="w-full h-full bg-[#FCECE3] dark:bg-[#2E262C] flex items-center justify-center text-xs">📖</div>`}
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10.5px] font-extrabold text-[#E57A63] truncate">${escapeHtml(item.novelTitle)}</span>
+            <span class="text-[9.5px] text-[#9B8E85] shrink-0">${formatRelativeTime(item.createdAt)}</span>
+          </div>
+          <div class="text-[11.5px] font-bold text-[#2A2320] dark:text-white truncate mt-0.5">
+            ${escapeHtml(item.chapterTitle || `Chapter ${item.chapterNum}`)}
+          </div>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            ${batchLabel}
+            <span class="text-[10px] text-[#8C7F77] dark:text-[#A39A93]">Tap to read →</span>
+          </div>
+        </div>
+        ${isUnread ? `<span class="w-2 h-2 rounded-full bg-[#E57A63] shrink-0" title="Unread"></span>` : ""}
+      </button>
+    `;
+  }).join("");
+
+  notifList.innerHTML = `
+    ${headerHtml}
+    <div class="max-h-72 overflow-y-auto space-y-1.5 pr-0.5">
+      ${itemsHtml}
+    </div>
+  `;
+}
+
+// ==================== 7. HOME PAGE: FEATURED CAROUSEL ====================
 function getFeaturedNovels() {
   const featured = NOVELS.filter(n => n.featured);
   return featured.length > 0 ? featured : NOVELS.slice(0, 4);
@@ -417,7 +874,7 @@ function renderFeatured() {
 
   if (featuredIndex >= featuredList.length) featuredIndex = 0;
   const active = featuredList[featuredIndex];
-  const inShelf = bookshelf.includes(active.id);
+  const inShelf = bookshelf.some(id => String(id) === String(active.id));
   const metrics = getNovelMetrics(active);
 
   dotsEl.innerHTML = featuredList.map((_, idx) => `
@@ -509,7 +966,7 @@ function setFeaturedIndex(idx) {
   renderFeatured();
 }
 
-// ==================== 7. HOME PAGE: GENRE FILTERS & NOVELS GRID ====================
+// ==================== 8. HOME PAGE: GENRE FILTERS & NOVELS GRID ====================
 function renderGenreFilters() {
   const container = document.getElementById("genreFilters");
   if (!container) return;
@@ -633,7 +1090,7 @@ function renderNovelsGrid() {
           ${latestTwo.length > 0 ? latestTwo.map((chap, idx) => {
             const realIdx = chapters.indexOf(chap);
             return `
-              <a href="${getReaderUrl(novel.id, realIdx)}" class="w-full flex items-center justify-between text-left hover:text-[#E57A63] transition-colors ${idx === 0 ? "font-semibold text-[#3A302C] dark:text-[#E5DFD9]" : "text-[#8C7F77] dark:text-[#9E958E]"}">
+              <a href="${getReaderUrl(novel.id, realIdx, chap.num)}" class="w-full flex items-center justify-between text-left hover:text-[#E57A63] transition-colors ${idx === 0 ? "font-semibold text-[#3A302C] dark:text-[#E5DFD9]" : "text-[#8C7F77] dark:text-[#9E958E]"}">
                 <span class="truncate">Ch. ${chap.num}</span>
                 <span class="text-[10px] text-[#9B8E85] shrink-0 ml-1">${escapeHtml(chap.time || "")}</span>
               </a>
@@ -645,7 +1102,7 @@ function renderNovelsGrid() {
   }).join("");
 }
 
-// ==================== 8. SIDEBAR: TRENDING & SYNCED BOOKSHELF ====================
+// ==================== 9. SIDEBAR: TRENDING & SYNCED BOOKSHELF ====================
 function renderTrending() {
   const listEl = document.getElementById("trendingList");
   if (!listEl) return;
@@ -663,7 +1120,7 @@ function renderTrending() {
   }
 
   listEl.innerHTML = rankingSource.map(item => {
-    const novel = NOVELS.find(n => n.id === item.novelId);
+    const novel = NOVELS.find(n => String(n.id) === String(item.novelId));
     const rankColors = { 1: "text-[#E57A63]", 2: "text-[#E89B4C]", 3: "text-[#D9B15F]" };
     const metrics = novel ? getNovelMetrics(novel) : { views: 0 };
     const tagStart = novel ? `<a href="${getNovelUrl(novel.id)}"` : `<div`;
@@ -694,6 +1151,7 @@ async function saveUserProfileToCloud() {
       userRef,
       {
         bookshelf,
+        readNotifIds: Array.from(readNotifIds).slice(-200),
         theme: themeMode,
         displayName: currentUser ? currentUser.name : "Mochi Reader",
         email: currentUser ? currentUser.email : ""
@@ -701,7 +1159,7 @@ async function saveUserProfileToCloud() {
       { merge: true }
     );
   } catch (err) {
-    console.error("Failed to sync bookshelf:", err);
+    console.error("Failed to sync profile:", err);
   }
 }
 
@@ -712,7 +1170,7 @@ async function toggleBookshelf(novelId) {
     return;
   }
 
-  const idx = bookshelf.indexOf(novelId);
+  const idx = bookshelf.findIndex(id => String(id) === String(novelId));
   if (idx === -1) {
     bookshelf.push(novelId);
     showToast("Saved & synced to your Lazy Mochi account 🔖");
@@ -724,6 +1182,7 @@ async function toggleBookshelf(novelId) {
   renderFeatured();
   renderBookshelfWidget();
   renderNovelDetailPage();
+  renderNotifications();
   await saveUserProfileToCloud();
 }
 
@@ -732,7 +1191,7 @@ function renderBookshelfWidget() {
   const listEl = document.getElementById("bookshelfList");
   if (!countEl || !listEl) return;
 
-  const savedNovels = NOVELS.filter(n => bookshelf.includes(n.id));
+  const savedNovels = NOVELS.filter(n => bookshelf.some(id => String(id) === String(n.id)));
   countEl.textContent = savedNovels.length;
 
   if (!currentUser) {
@@ -748,7 +1207,7 @@ function renderBookshelfWidget() {
   }
 
   if (savedNovels.length === 0) {
-    listEl.innerHTML = `<div class="py-3 text-center text-[#7B6F67] dark:text-[#A39A93]">Your synced bookshelf is empty. Bookmark any series to access it on all devices!</div>`;
+    listEl.innerHTML = `<div class="py-3 text-center text-[#7B6F67] dark:text-[#A39A93]">Your synced bookshelf is empty. Bookmark any series to receive chapter alerts!</div>`;
     return;
   }
 
@@ -760,7 +1219,7 @@ function renderBookshelfWidget() {
   `).join("");
 }
 
-// ==================== 9. DEDICATED PAGES (updates.html, genres.html, rankings.html) ====================
+// ==================== 10. DEDICATED PAGES (updates.html, genres.html, rankings.html) ====================
 function setUpdatesFilter(status) {
   updatesFilterStatus = status;
   const buttons = {
@@ -820,14 +1279,14 @@ function renderLatestUpdatesPage() {
         <a href="${getNovelUrl(novel.id)}" class="text-xs font-extrabold text-[#E57A63] hover:underline truncate block">
           ${escapeHtml(novel.title)}
         </a>
-        <a href="${getReaderUrl(novel.id, chapterIndex)}" class="text-sm font-bold text-[#2A2320] dark:text-white hover:text-[#E57A63] truncate block mt-0.5">
+        <a href="${getReaderUrl(novel.id, chapterIndex, chap.num)}" class="text-sm font-bold text-[#2A2320] dark:text-white hover:text-[#E57A63] truncate block mt-0.5">
           ${escapeHtml(chap.title || `Chapter ${chap.num}`)}
         </a>
         <div class="text-[11px] text-[#8C7F77] dark:text-[#A39A93] mt-1">
           Translator: ${escapeHtml(chap.translator || "Lazy Mochi")} • ${escapeHtml(chap.time || "Just now")}
         </div>
       </div>
-      <a href="${getReaderUrl(novel.id, chapterIndex)}" class="px-3.5 py-2 rounded-xl bg-[#FCECE3] dark:bg-[#31262B] text-[#E57A63] hover:bg-[#E57A63] hover:text-white text-xs font-bold shrink-0 transition-colors">
+      <a href="${getReaderUrl(novel.id, chapterIndex, chap.num)}" class="px-3.5 py-2 rounded-xl bg-[#FCECE3] dark:bg-[#31262B] text-[#E57A63] hover:bg-[#E57A63] hover:text-white text-xs font-bold shrink-0 transition-colors">
         Read →
       </a>
     </div>
@@ -1019,7 +1478,7 @@ function renderRankingsPage() {
   }).join("");
 }
 
-// ==================== 10. NOVEL DETAILS PAGE (novel.html) ====================
+// ==================== 11. NOVEL DETAILS PAGE (novel.html) ====================
 function renderNovelDetailPage() {
   const container = document.getElementById("novelDetailContainer");
   if (!container) return;
@@ -1041,7 +1500,7 @@ function renderNovelDetailPage() {
   }
 
   document.title = `${novel.title} — Lazy Mochi`;
-  const inShelf = bookshelf.includes(novel.id);
+  const inShelf = bookshelf.some(id => String(id) === String(novel.id));
   const chapters = novel.chapters || [];
   const metrics = getNovelMetrics(novel);
 
@@ -1084,7 +1543,7 @@ function renderNovelDetailPage() {
 
         <div class="flex flex-wrap gap-3 mt-5">
           ${chapters.length > 0 ? `
-            <a href="${getReaderUrl(novel.id, 0)}" class="px-5 py-2.5 rounded-xl bg-[#E57A63] hover:bg-[#D6674F] text-white text-xs font-bold transition-colors">
+            <a href="${getReaderUrl(novel.id, 0, chapters[0].num)}" class="px-5 py-2.5 rounded-xl bg-[#E57A63] hover:bg-[#D6674F] text-white text-xs font-bold transition-colors">
               ▶ Read First Chapter
             </a>
           ` : `
@@ -1113,7 +1572,7 @@ function renderNovelDetailPage() {
       ` : `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           ${chapters.map((chap, idx) => `
-            <a href="${getReaderUrl(novel.id, idx)}" class="flex items-center justify-between p-3 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] hover:border-[#E57A63] border border-[#EFE4D8] dark:border-[#342F3B] transition-colors">
+            <a href="${getReaderUrl(novel.id, idx, chap.num)}" class="flex items-center justify-between p-3 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] hover:border-[#E57A63] border border-[#EFE4D8] dark:border-[#342F3B] transition-colors">
               <span class="text-xs font-semibold text-[#2A2320] dark:text-white truncate">${escapeHtml(chap.title)}</span>
               <span class="text-[10.5px] text-[#9B8E85] shrink-0 ml-2">${escapeHtml(chap.time || "")}</span>
             </a>
@@ -1124,7 +1583,7 @@ function renderNovelDetailPage() {
   `;
 }
 
-// ==================== 11. CHAPTER READER PAGE (reader.html) ====================
+// ==================== 12. CHAPTER READER PAGE (reader.html) ====================
 const GLOSSARY_TERMS = {
   "Qi": "Spiritual energy cultivated by martial artists and immortals.",
   "Dantian": "The energy center located just below the navel where Qi is stored.",
@@ -1151,19 +1610,30 @@ function initReaderPage() {
   if (!contentEl) return;
 
   const params = getQueryParams();
-  const novelIdParam = params.get("novel");
+  const novelIdParam = params.get("novel") || params.get("id");
   const chIdxParam = Number(params.get("ch") || 0);
+  const chNumParam = params.get("num");
   const novel = NOVELS.find(n => String(n.id) === String(novelIdParam));
 
   if (!novel || !novel.chapters || novel.chapters.length === 0) {
-    document.getElementById("readerNovelTitle").textContent = "Lazy Mochi Reader";
-    document.getElementById("readerChapterTitle").textContent = "Chapter Not Available";
+    const novelTitleEl = document.getElementById("readerNovelTitle");
+    const chapTitleEl = document.getElementById("readerChapterTitle");
+    if (novelTitleEl) novelTitleEl.textContent = "Lazy Mochi Reader";
+    if (chapTitleEl) chapTitleEl.textContent = "Chapter Not Available";
     contentEl.innerHTML = `<p class="text-center font-sans text-xs text-[#8C7F77]">This chapter has not been published yet. Return to <a href="index.html" class="text-[#E57A63] underline">Home</a>.</p>`;
     return;
   }
 
   readerState.novelId = novel.id;
-  readerState.chapterIndex = Math.max(0, Math.min(chIdxParam, novel.chapters.length - 1));
+  if (chNumParam !== null) {
+    const byNumIdx = novel.chapters.findIndex(c => Number(c.num) === Number(chNumParam));
+    readerState.chapterIndex =
+      byNumIdx !== -1
+        ? byNumIdx
+        : Math.max(0, Math.min(chIdxParam, novel.chapters.length - 1));
+  } else {
+    readerState.chapterIndex = Math.max(0, Math.min(chIdxParam, novel.chapters.length - 1));
+  }
 
   const novelUrl = getNovelUrl(novel.id);
   const backLink = document.getElementById("backToNovelLink");
@@ -1196,6 +1666,7 @@ function renderReaderChapter() {
 
   const contentEl = document.getElementById("readerContent");
   contentEl.style.fontSize = `${readerState.fontSize}px`;
+  contentEl.style.lineHeight = String(readerState.lineHeight);
   contentEl.innerHTML = formatChapterParagraphs(chap.content);
 
   document.getElementById("readerTranslatorNote").textContent =
@@ -1208,7 +1679,7 @@ function renderReaderChapter() {
   document.getElementById("nextChapTop").disabled = isLast;
   document.getElementById("nextChapBottom").disabled = isLast;
 
-  const newUrl = getReaderUrl(novel.id, readerState.chapterIndex);
+  const newUrl = getReaderUrl(novel.id, readerState.chapterIndex, chap.num);
   window.history.replaceState({}, "", newUrl);
 
   subscribeToChapterComments(novel.id, chap.num);
@@ -1238,6 +1709,12 @@ function changeReaderFontSize(delta) {
   if (contentEl) contentEl.style.fontSize = `${readerState.fontSize}px`;
 }
 
+function changeReaderLineHeight(delta) {
+  readerState.lineHeight = Math.max(1.4, Math.min(2.4, Number((readerState.lineHeight + delta).toFixed(1))));
+  const contentEl = document.getElementById("readerContent");
+  if (contentEl) contentEl.style.lineHeight = String(readerState.lineHeight);
+}
+
 function toggleGlossary() {
   readerState.showGlossary = !readerState.showGlossary;
   const btn = document.getElementById("glossaryToggleBtn");
@@ -1245,7 +1722,7 @@ function toggleGlossary() {
   renderReaderChapter();
 }
 
-// ==================== 12. LIVE CHAPTER COMMENTS ====================
+// ==================== 13. LIVE CHAPTER COMMENTS ====================
 function subscribeToChapterComments(novelId, chapterNum) {
   if (unsubscribeComments) {
     unsubscribeComments();
@@ -1337,8 +1814,9 @@ async function submitChapterComment(e) {
   const chap = novel.chapters[readerState.chapterIndex];
 
   try {
-    const commentsCol = collection(db, "artifacts", appId, "public", "data", "chapterComments");
-    await addDoc(commentsCol, {
+    const commentId = `cmt_${novel.id}_${chap.num}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const commentRef = doc(db, "artifacts", appId, "public", "data", "chapterComments", commentId);
+    await setDoc(commentRef, {
       novelId: String(novel.id),
       chapterNum: Number(chap.num),
       userId: activeAuthUser.uid,
@@ -1365,7 +1843,7 @@ async function deleteChapterComment(commentId) {
   }
 }
 
-// ==================== 13. THEME, NOTIFICATIONS & READER AUTH ====================
+// ==================== 14. THEME, DROPDOWN TOGGLE & READER AUTH ====================
 function applyTheme(mode) {
   themeMode = mode === "dark" ? "dark" : "light";
   const isDark = themeMode === "dark";
@@ -1384,36 +1862,14 @@ async function toggleTheme() {
 }
 
 function toggleNotifications() {
+  ensureNavbarNotificationBell();
   const dd = document.getElementById("notifDropdown");
-  if (dd) dd.classList.toggle("hidden");
-}
-
-function renderNotifications() {
-  const notifDot = document.getElementById("notifDot");
-  const notifList = document.getElementById("notifList");
-  const hasUnread = NOTIFICATIONS.some(n => n.unread);
-
-  if (notifDot) notifDot.classList.toggle("hidden", !hasUnread);
-  if (!notifList) return;
-
-  if (NOTIFICATIONS.length === 0) {
-    notifList.innerHTML = `<div class="py-4 text-center text-[#7B6F67] dark:text-[#A39A93]">No new release notifications yet.</div>`;
-    return;
+  if (dd) {
+    dd.classList.toggle("hidden");
+    if (!dd.classList.contains("hidden")) {
+      renderNotifications();
+    }
   }
-
-  notifList.innerHTML = NOTIFICATIONS.map(n => `
-    <a href="${n.novelId ? getReaderUrl(n.novelId, n.chapterIndex || 0) : "index.html"}" class="block p-2 rounded-xl ${n.unread ? "bg-[#FCECE3]/60 dark:bg-[#33262B]/60" : "bg-[#FDF9F3] dark:bg-[#26222B]"} hover:border-[#E57A63] border border-[#EFE4D8] dark:border-[#342F3B] transition-colors">
-      <div class="font-semibold text-[#2A2320] dark:text-white">${escapeHtml(n.text)}</div>
-      <div class="text-[10.5px] text-[#9B8E85] mt-0.5">${escapeHtml(n.time || "Just now")}</div>
-    </a>
-  `).join("");
-}
-
-function markNotifsRead() {
-  NOTIFICATIONS.forEach(n => (n.unread = false));
-  renderNotifications();
-  showToast("All release notifications marked as read ✓");
-  toggleNotifications();
 }
 
 function toggleMobileMenu() {
@@ -1461,7 +1917,7 @@ function openLoginModal() {
         <div class="text-center space-y-1">
           <div class="flex justify-center">${getMochiCatSvg("w-14 h-11")}</div>
           <h3 class="text-lg font-extrabold text-[#2A2320] dark:text-white">${isRegister ? "Create Reader Account" : "Reader Sign In"}</h3>
-          <p class="text-xs text-[#7B6F67] dark:text-[#A39A93]">Sync your bookshelf across phone &amp; laptop, post chapter comments, and rate series.</p>
+          <p class="text-xs text-[#7B6F67] dark:text-[#A39A93]">Sync your bookshelf across phone &amp; laptop, get release alerts, and rate series.</p>
         </div>
 
         <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] text-xs font-semibold">
@@ -1583,6 +2039,8 @@ function updateLoginUI() {
   const label = document.getElementById("loginLabel");
   if (label) label.textContent = currentUser ? currentUser.name : "Log In";
 
+  ensureNavbarNotificationBell();
+
   const adminStatus = isCurrentUserAdmin();
   const loginBtn = document.getElementById("loginBtn");
   let adminNavBtn = document.getElementById("adminNavBtn");
@@ -1607,7 +2065,7 @@ function closeUtilityModal() {
   if (modal) modal.classList.add("hidden");
 }
 
-// ==================== 14. DYNAMIC SITE GENRES & CATALOG SYNC ====================
+// ==================== 15. DYNAMIC SITE GENRES & CATALOG SYNC ====================
 function broadcastGenresUpdated() {
   window.SITE_GENRES = [...SITE_GENRES];
   renderGenreFilters();
@@ -1822,6 +2280,10 @@ function startUserProfileSync(user) {
       if (docSnap.exists()) {
         const data = docSnap.data();
         bookshelf = Array.isArray(data.bookshelf) ? data.bookshelf : [];
+        if (Array.isArray(data.readNotifIds)) {
+          data.readNotifIds.forEach(id => readNotifIds.add(String(id)));
+          saveLocalReadNotifs();
+        }
         if (data.theme) applyTheme(data.theme);
         if (data.displayName) {
           currentUser.name = data.displayName;
@@ -1834,6 +2296,7 @@ function startUserProfileSync(user) {
       renderFeatured();
       renderBookshelfWidget();
       renderNovelDetailPage();
+      renderNotifications();
     },
     err => console.error("Profile sync listener error:", err)
   );
@@ -1861,6 +2324,7 @@ async function initCloudServices() {
       startSiteGenresListener();
       startCatalogListener();
       startPublicStatsListener();
+      startReleaseFeedListener();
       startUserProfileSync(user);
       if (readerState.novelId) {
         const novel = NOVELS.find(n => n.id === readerState.novelId);
@@ -1908,7 +2372,7 @@ function refreshAllViews() {
   renderAdminStudio();
 }
 
-// ==================== 15. TRANSLATOR & ADMIN STUDIO (admin.html) ====================
+// ==================== 16. TRANSLATOR & ADMIN STUDIO (admin.html) ====================
 async function persistNovelRecord(novelObj) {
   saveLocalCatalogCache();
 
@@ -2085,6 +2549,12 @@ async function handleAdminPublishChapter(event) {
 
   try {
     await persistNovelRecord(novel);
+    await recordChapterReleaseEvent({
+      novel,
+      chapterNum: num,
+      chapterTitle: title,
+      batchCount: 1
+    });
     refreshAllViews();
     showToast(`Published "${title}" (${paragraphs.length} paragraphs) 🚀`);
   } catch (err) {
@@ -2118,6 +2588,7 @@ async function saveBulkChaptersToCatalog(novelId, chaptersList, options = {}) {
 
   let publishedCount = 0;
   let skippedCount = 0;
+  let latestPublishedChap = null;
 
   for (const incoming of chaptersList || []) {
     const num = Number(incoming.num);
@@ -2134,12 +2605,15 @@ async function saveBulkChaptersToCatalog(novelId, chaptersList, options = {}) {
         num
       };
       publishedCount++;
+      latestPublishedChap = novel.chapters[existingIdx];
     } else {
-      novel.chapters.push({
+      const created = {
         ...incoming,
         num
-      });
+      };
+      novel.chapters.push(created);
       publishedCount++;
+      latestPublishedChap = created;
     }
   }
 
@@ -2147,6 +2621,14 @@ async function saveBulkChaptersToCatalog(novelId, chaptersList, options = {}) {
 
   try {
     await persistNovelRecord(novel);
+    if (publishedCount > 0 && latestPublishedChap) {
+      await recordChapterReleaseEvent({
+        novel,
+        chapterNum: latestPublishedChap.num,
+        chapterTitle: latestPublishedChap.title,
+        batchCount: publishedCount
+      });
+    }
   } catch (err) {
     console.error("Bulk save Firestore error:", err);
     if (err && (err.code === "permission-denied" || String(err.message).includes("permission"))) {
@@ -2328,7 +2810,7 @@ function renderAdminStudio() {
   }).join("");
 }
 
-// ==================== 16. GLOBAL EXPORTS & BOOTSTRAP ====================
+// ==================== 17. GLOBAL EXPORTS & BOOTSTRAP ====================
 window.ADMIN_EMAILS = ADMIN_EMAILS;
 window.isCurrentUserAdmin = isCurrentUserAdmin;
 window.SITE_GENRES = SITE_GENRES;
@@ -2339,6 +2821,10 @@ window.getAdminNovelsList = () => NOVELS;
 window.toggleTheme = toggleTheme;
 window.toggleNotifications = toggleNotifications;
 window.markNotifsRead = markNotifsRead;
+window.setNotifFilterTab = setNotifFilterTab;
+window.openNotificationRelease = openNotificationRelease;
+window.requestBrowserNotificationPermission = requestBrowserNotificationPermission;
+
 window.toggleMobileMenu = toggleMobileMenu;
 window.openLoginModal = openLoginModal;
 window.switchAuthTab = switchAuthTab;
@@ -2360,6 +2846,7 @@ window.rateNovel = rateNovel;
 window.navigateChapter = navigateChapter;
 window.selectChapterFromDropdown = selectChapterFromDropdown;
 window.changeReaderFontSize = changeReaderFontSize;
+window.changeReaderLineHeight = changeReaderLineHeight;
 window.toggleGlossary = toggleGlossary;
 window.submitChapterComment = submitChapterComment;
 window.deleteChapterComment = deleteChapterComment;
@@ -2386,8 +2873,10 @@ window.addEventListener("DOMContentLoaded", () => {
   } catch (e) {}
 
   hydrateAuthFromCache();
+  loadLocalReleaseFeed();
   loadLocalGenresFallback();
   loadLocalCatalogFallback();
+  ensureNavbarNotificationBell();
   updateLoginUI();
   refreshAllViews();
   initReaderPage();
