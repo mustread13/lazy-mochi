@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Translator Studio — Lazy Mochi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '.dark'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            display: ['Cormorant Garamond', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+    if (localStorage.getItem('lazy_mochi_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .toast-enter { animation: slideUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-[#FDF9F3] text-[#3A302C] dark:bg-[#161418] dark:text-[#EAE4DE] transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-[#FDF9F3]/95 dark:bg-[#161418]/95 backdrop-blur-md border-b border-[#EFE4D8] dark:border-[#2A2630]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-10 h-8 flex items-center justify-center">
+          <svg viewBox="0 0 120 92" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lazy Mochi Black Cat Icon">
+            <path d="M46 58C46 40 65 30 85 33C103 36 112 50 110 66C108 77 97 82 81 82H48C38 82 32 76 34 67C35 61 40 58 46 58Z" fill="#323034" stroke="#1E1C20" stroke-width="3" stroke-linecap="round"/>
+            <path d="M68 37C81 36 94 41 101 50" stroke="#574B46" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+            <path d="M106 64C112 69 110 81 97 82C86 83 80 77 82 71C84 66 91 66 93 70" fill="#323034" stroke="#1E1C20" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="75" cy="78" rx="7" ry="4.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.5"/>
+            <path d="M21 52C19 37 29 27 45 27C61 27 72 37 70 52C68 65 57 71 45 71C33 71 23 65 21 52Z" fill="#363338" stroke="#1E1C20" stroke-width="3"/>
+            <path d="M23 36L19 19C18.5 17 20.5 15.5 22.5 16.5L36 25" fill="#363338" stroke="#1E1C20" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M24 33L22 22L32 27" fill="#F29B9B"/>
+            <path d="M53 25L65 14C66.8 12.5 69.5 13.8 69 16.2L66 35" fill="#363338" stroke="#1E1C20" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M56 26L65 18L64 31" fill="#F29B9B"/>
+            <path d="M31 67C39 72 53 72 62 66" stroke="#D94E4E" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="46.5" cy="73.5" r="4.5" fill="#F5B841" stroke="#1E1C20" stroke-width="2"/>
+            <line x1="43" y1="73.5" x2="50" y2="73.5" stroke="#1E1C20" stroke-width="1.5"/>
+            <ellipse cx="32" cy="75" rx="9" ry="5.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.6"/>
+            <ellipse cx="57" cy="76" rx="9.5" ry="5.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.6"/>
+            <path d="M29 48C32 52 37 52 40 48" stroke="#181619" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M51 48C54 52 59 52 62 48" stroke="#181619" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="29" cy="54" rx="4.2" ry="2.4" fill="#E87A7A" opacity="0.55"/>
+            <ellipse cx="62" cy="54" rx="4.2" ry="2.4" fill="#E87A7A" opacity="0.55"/>
+            <ellipse cx="45.5" cy="53.5" rx="2.5" ry="1.8" fill="#F4979C"/>
+            <path d="M41.5 56.5C43 58.5 45 58.5 45.5 56.5C46 58.5 48 58.5 49.5 56.5" stroke="#181619" stroke-width="2" stroke-linecap="round"/>
+            <line x1="14" y1="50" x2="23" y2="51" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="13" y1="55" x2="22" y2="55" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="68" y1="51" x2="77" y2="50" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="69" y1="55" x2="78" y2="55" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display text-2xl font-bold tracking-tight text-[#2A2320] dark:text-white group-hover:text-[#E57A63] transition-colors">Lazy Mochi</div>
+          <div class="text-[10.5px] font-medium text-[#E57A63]">Translator &amp; Admin Studio</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] text-xs font-semibold hover:border-[#E57A63] transition-colors">
+          ← View Site
+        </a>
+        <button onclick="toggleTheme()" aria-label="Toggle theme" class="w-11 h-6 rounded-full bg-[#EFE6DC] dark:bg-[#2D2834] border border-[#E2D6C9] dark:border-[#3F3947] p-0.5 flex items-center transition-colors relative shrink-0">
+          <span class="w-5 h-5 rounded-full bg-white dark:bg-[#161418] shadow-xs flex items-center justify-center text-[11px] transform transition-transform duration-300 dark:translate-x-5">
+            <span id="themeIcon">☀️</span>
+          </span>
+        </button>
+        <button id="loginBtn" onclick="openLoginModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] text-xs font-semibold text-[#3A302C] dark:text-[#EAE4DE] transition-colors shrink-0">
+          <svg class="w-4 h-4 text-[#6E625B] dark:text-[#B5ADA6]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" /><path stroke-linecap="round" d="M5 20a7 7 0 0 1 14 0" />
+          </svg>
+          <span id="loginLabel">Log In</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ADMIN STUDIO WORKSPACE ==================== -->
+  <main class="flex-1 max-w-[1240px] w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+
+    <!-- Header Banner -->
+    <div class="rounded-3xl bg-[#FCECE3] dark:bg-[#231E24] border border-[#F5DACE] dark:border-[#342B35] p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-[#E57A63]">Content Management</div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#2A2320] dark:text-white">Translator Studio</h1>
+        <p class="text-xs text-[#6E625B] dark:text-[#A89F98]">Create new series, upload numbered <code class="px-1 py-0.5 rounded bg-white/70 dark:bg-black/20 text-[#E57A63]">1.txt, 2.txt, 3.txt</code> chapters in bulk, and publish live.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span id="adminStorageBadge" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] text-[#6E625B] dark:text-[#C5BDB6]">
+          Syncing...
+        </span>
+        <button onclick="copyCatalogCode()" class="px-4 py-2 rounded-xl bg-[#2A2320] dark:bg-[#322C38] hover:bg-[#E57A63] text-white text-xs font-bold transition-colors">
+          📋 Copy NOVELS Code Backup
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== MANAGE SITE GENRES CARD ==================== -->
+    <section class="rounded-3xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] p-6 shadow-xs space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-xl bg-[#FCECE3] dark:bg-[#31262B] text-[#E57A63] flex items-center justify-center text-sm font-bold">🏷️</span>
+          <div>
+            <h2 class="text-sm font-extrabold text-[#2A2320] dark:text-white">Manage Site Genres</h2>
+            <p class="text-[11px] text-[#8C7F77] dark:text-[#A39A93]">Add or remove genres synced across the Home filter bar, Directory, and Series Creator.</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="handleResetSiteGenres()"
+          class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] hover:border-[#E57A63] text-[11px] font-semibold text-[#6E625B] dark:text-[#C5BDB6] transition-colors"
+        >
+          ↺ Reset Defaults
+        </button>
+      </div>
+
+      <form onsubmit="handleAddSiteGenre(event)" class="flex flex-col sm:flex-row gap-2.5 text-xs">
+        <input
+          id="newSiteGenreInput"
+          type="text"
+          placeholder="e.g. Slice of Life, Danmei, Transmigration..."
+          class="flex-1 px-3.5 py-2 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]"
+        />
+        <button
+          type="submit"
+          class="px-4 py-2 rounded-xl bg-[#E57A63] hover:bg-[#D6674F] text-white font-bold transition-colors shadow-xs shrink-0"
+        >
+          + Add Genre
+        </button>
+      </form>
+
+      <div id="siteGenresPillsList" class="flex flex-wrap items-center gap-2 pt-1"></div>
+    </section>
+
+    <!-- Two-Column Forms: Add Novel + Publish Chapter (Single & Bulk .txt) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT (5/12): ADD NEW WEBNOVEL FORM -->
+      <section class="lg:col-span-5 rounded-3xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] p-6 shadow-xs space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-xl bg-[#FCECE3] dark:bg-[#31262B] text-[#E57A63] flex items-center justify-center text-sm font-bold">📚</span>
+          <div>
+            <h2 class="text-sm font-extrabold text-[#2A2320] dark:text-white">1. Add New Series</h2>
+            <p class="text-[11px] text-[#8C7F77] dark:text-[#A39A93]">Register a new Chinese webnovel translation</p>
+          </div>
+        </div>
+
+        <form onsubmit="handleAdminCreateNovel(event)" class="space-y-3 text-xs">
+          <div>
+            <label class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">English Title *</label>
+            <input id="admNovelTitle" type="text" required placeholder="e.g. The Lazy Immortal's Everyday Life" class="w-full px-3.5 py-2 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">Original Author</label>
+              <input id="admNovelAuthor" type="text" placeholder="e.g. Mo Yu (墨鱼)" class="w-full px-3.5 py-2 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">Status</label>
+              <select id="admNovelStatus" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]">
+                <option value="Ongoing">Ongoing</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">Primary Category</label>
+              <select id="admNovelCategory" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]">
+                <option value="Xianxia/Wuxia">Xianxia/Wuxia</option>
+                <option value="Romance">Romance</option>
+                <option value="System">System</option>
+                <option value="Historical">Historical</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">Cover Theme</label>
+              <select id="admNovelCoverTheme" onchange="updateNewCoverPreview()" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]">
+                <option value="peach">Sakura Peach &amp; Jade</option>
+                <option value="lavender">Misty Lavender &amp; Dusk</option>
+                <option value="gold">Imperial Amber &amp; Tea</option>
+                <option value="bamboo">Bamboo Forest Mist</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Cover Image Upload (Device File / Drag-and-Drop / URL) + Live 2:3 Preview -->
+          <div class="rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="font-semibold text-[#5A4F49] dark:text-[#C5BDB6]">Book Cover Image (Upload or URL)</label>
+              <span id="admCoverSizeInfo" class="text-[10px] font-medium text-[#8C7F77] dark:text-[#A39A93]">Auto-compressed for cloud</span>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <!-- Live 2:3 Cover Preview Card -->
+              <div id="admNewCoverPreview" class="w-24 aspect-[2/3] rounded-xl overflow-hidden shrink-0 border border-[#E6DCD2] dark:border-[#3A3442] shadow-xs flex items-center justify-center relative" style="background: linear-gradient(155deg, #F6D5CE 0%, #D9E6DF 52%, #9AB8A8 100%);">
+                <svg viewBox="0 0 160 220" class="w-full h-full" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="118" cy="48" r="24" fill="#FFF8EF" opacity="0.55"/>
+                  <path d="M0 165 Q45 125 90 158 T160 145 L160 220 L0 220 Z" fill="#5D736A" opacity="0.35"/>
+                  <path d="M0 182 Q60 150 115 178 T160 170 L160 220 L0 220 Z" fill="#3D4F48" opacity="0.45"/>
+                </svg>
+              </div>
+
+              <!-- Upload Dropzone + URL Input -->
+              <div class="flex-1 min-w-0 space-y-2">
+                <div
+                  id="admNewCoverDropZone"
+                  ondragover="handleCoverDragOver(event, 'admNewCoverDropZone')"
+                  ondragleave="handleCoverDragLeave(event, 'admNewCoverDropZone')"
+                  ondrop="handleNewCoverDrop(event)"
+                  class="rounded-xl border-2 border-dashed border-[#DFC7BA] dark:border-[#3F3647] hover:border-[#E57A63] bg-white dark:bg-[#1E1B22] p-2.5 text-center transition-colors"
+                >
+                  <div class="text-[11px] font-semibold text-[#3A302C] dark:text-[#EAE4DE]">Drop cover image here</div>
+                  <div class="text-[10px] text-[#8C7F77] dark:text-[#A39A93] mt-0.5">JPG, PNG, or WebP (2:3 portrait recommended)</div>
+                  <div class="mt-2 flex items-center justify-center gap-1.5">
+                    <label class="px-3 py-1 rounded-lg bg-[#E57A63] hover:bg-[#D6674F] text-white text-[11px] font-bold cursor-pointer transition-colors">
+                      📁 Upload Image
+                      <input id="admNovelCoverFile" type="file" accept="image/*" onchange="handleNewCoverFileSelect(event)" class="hidden" />
+                    </label>
+                    <button
+                      type="button"
+                      id="admClearCoverBtn"
+                      onclick="clearNewCoverSelection()"
+                      class="hidden px-2.5 py-1 rounded-lg bg-[#FDF9F3] dark:bg-[#2A2630] border border-[#EFE4D8] dark:border-[#342F3B] text-[10.5px] font-semibold text-[#D94E4E] hover:bg-[#FCECE3]"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+
+                <input
+                  id="admNovelCoverUrl"
+                  type="text"
+                  oninput="handleNewCoverUrlInput(this.value)"
+                  placeholder="Or paste cover image URL (https://...)"
+                  class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#342F3B] text-[11px] focus:outline-none focus:border-[#E57A63]"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">Genre Tags (comma separated)</label>
+            <input
+              id="admNovelTags"
+              type="text"
+              oninput="renderQuickGenrePills()"
+              placeholder="Xianxia, Comedy, Slice of Life"
+              class="w-full px-3.5 py-2 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]"
+            />
+            <div class="mt-2 space-y-1">
+              <div class="text-[10.5px] font-medium text-[#8C7F77] dark:text-[#A39A93]">Quick Genre Pills (click to toggle):</div>
+              <div id="quickGenrePillsContainer" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">Synopsis *</label>
+            <textarea id="admNovelSynopsis" rows="3" required placeholder="Write a catchy summary for readers..." class="w-full px-3.5 py-2 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63] resize-none"></textarea>
+          </div>
+
+          <label class="flex items-center gap-2 cursor-pointer pt-1">
+            <input id="admNovelFeatured" type="checkbox" checked class="rounded text-[#E57A63] focus:ring-[#E57A63]" />
+            <span class="font-medium text-[#5A4F49] dark:text-[#C5BDB6]">Feature on Home Page Spotlight</span>
+          </label>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-[#E57A63] hover:bg-[#D6674F] text-white font-bold transition-colors shadow-xs">
+            + Create Series
+          </button>
+        </form>
+      </section>
+
+      <!-- RIGHT (7/12): PUBLISH TRANSLATED CHAPTERS (SINGLE & BULK .TXT) -->
+      <section class="lg:col-span-7 rounded-3xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] p-6 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-xl bg-[#FCECE3] dark:bg-[#31262B] text-[#E57A63] flex items-center justify-center text-sm font-bold">✍️</span>
+            <div>
+              <h2 class="text-sm font-extrabold text-[#2A2320] dark:text-white">2. Publish Translated Chapters</h2>
+              <p class="text-[11px] text-[#8C7F77] dark:text-[#A39A93]">Publish one chapter or batch-upload numbered <code class="text-[#E57A63]">1.txt, 2.txt, 3.txt</code> files</p>
+            </div>
+          </div>
+
+          <!-- Mode Switcher Tabs -->
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] text-[11px] font-bold shrink-0">
+            <button type="button" id="tabBtnSingle" onclick="switchPublishMode('single')" class="px-3 py-1.5 rounded-lg bg-[#E57A63] text-white shadow-2xs transition-colors">
+              Single Chapter
+            </button>
+            <button type="button" id="tabBtnBulk" onclick="switchPublishMode('bulk')" class="px-3 py-1.5 rounded-lg text-[#6E625B] dark:text-[#B5ADA6] hover:text-[#E57A63] transition-colors">
+              Bulk .txt Upload
+            </button>
+          </div>
+        </div>
+
+        <!-- Shared Series Selector -->
+        <div class="text-xs">
+          <label class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">Target Series *</label>
+          <select id="admChapNovelSelect" required onchange="onTargetSeriesChange()" class="w-full px-3.5 py-2 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]">
+            <option value="">-- Create a series first --</option>
+          </select>
+        </div>
+
+        <!-- ==================== TAB 1: SINGLE CHAPTER FORM ==================== -->
+        <form id="singleChapterPanel" onsubmit="handleAdminPublishChapter(event)" class="space-y-3 text-xs">
+          <!-- Optional Single .txt Quick-Loader -->
+          <div class="rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-dashed border-[#DFC7BA] dark:border-[#3B3343] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="space-y-0.5">
+              <div class="font-bold text-[#3A302C] dark:text-[#EAE4DE]">📄 Load from a single .txt file (optional)</div>
+              <div class="text-[11px] text-[#8C7F77] dark:text-[#A39A93]">Supports bare filenames like <code class="text-[#E57A63]">1.txt</code> or <code class="text-[#E57A63]">01.txt</code> with smart title detection.</div>
+            </div>
+            <label class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] hover:border-[#E57A63] text-[11px] font-bold cursor-pointer text-center shrink-0 transition-colors">
+              Choose .txt File
+              <input id="singleTxtFileInput" type="file" accept=".txt,text/plain" onchange="handleSingleTxtFileLoad(event)" class="hidden" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">Chapter # *</label>
+              <input id="admChapNum" type="number" min="1" value="1" required class="w-full px-3.5 py-2 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">Chapter Title *</label>
+              <input id="admChapTitle" type="text" required placeholder="e.g. Chapter 1: Waking Up on Spirit Peak" class="w-full px-3.5 py-2 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">Translator Name</label>
+              <input id="admChapTranslator" type="text" placeholder="Lazy Mochi" class="w-full px-3.5 py-2 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">Translator's Note (Optional)</label>
+              <input id="admChapNote" type="text" placeholder="e.g. TL Note: 'Shixiong' = older martial brother." class="w-full px-3.5 py-2 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="font-semibold text-[#5A4F49] dark:text-[#C5BDB6]">Translated Chapter Body *</label>
+              <span id="admParagraphCounter" class="text-[10.5px] text-[#8C7F77]">0 paragraphs</span>
+            </div>
+            <textarea
+              id="admChapBody"
+              rows="9"
+              required
+              oninput="updateAdminParagraphCount()"
+              placeholder="Paste your translated chapter here. Press Enter between paragraphs..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63] leading-relaxed"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-[#E57A63] hover:bg-[#D6674F] text-white font-bold transition-colors shadow-xs">
+            🚀 Publish Single Chapter Live
+          </button>
+        </form>
+
+        <!-- ==================== TAB 2: BULK .TXT UPLOAD PANEL ==================== -->
+        <div id="bulkChapterPanel" class="hidden space-y-4 text-xs">
+          <!-- Drag & Drop / Multi-File Zone -->
+          <div
+            id="bulkDropZone"
+            ondragover="handleBulkDragOver(event)"
+            ondragleave="handleBulkDragLeave(event)"
+            ondrop="handleBulkDrop(event)"
+            class="rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border-2 border-dashed border-[#DFC7BA] dark:border-[#3F3647] hover:border-[#E57A63] p-6 text-center space-y-2.5 transition-colors"
+          >
+            <div class="text-2xl">📂</div>
+            <div class="space-y-1">
+              <div class="text-sm font-extrabold text-[#2A2320] dark:text-white">Drag &amp; drop <code class="text-[#E57A63]">1.txt, 2.txt, 3.txt...</code> here</div>
+              <p class="text-[11px] text-[#7B6F67] dark:text-[#A39A93] max-w-md mx-auto leading-relaxed">
+                Select <strong>multiple numbered .txt files</strong> at once (sorted numerically <code class="text-[#E57A63]">1, 2, ..., 10</code>) with automatic first-line title detection.
+              </p>
+            </div>
+            <div class="pt-1 flex flex-wrap items-center justify-center gap-2">
+              <label class="px-4 py-2 rounded-xl bg-[#E57A63] hover:bg-[#D6674F] text-white font-bold cursor-pointer shadow-xs transition-colors">
+                + Select .txt File(s)
+                <input id="bulkTxtFileInput" type="file" accept=".txt,text/plain" multiple onchange="handleBulkFilesSelected(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Smart Parsing Guide Box -->
+          <div class="rounded-2xl bg-[#FCECE3]/55 dark:bg-[#251F26] border border-[#F3D8C8] dark:border-[#362D38] p-3.5 space-y-1.5 text-[11px] text-[#5A4F49] dark:text-[#C5BDB6]">
+            <div class="font-extrabold text-[#2A2320] dark:text-white flex items-center gap-1.5">
+              <span>💡</span>
+              <span>Smart Numbered .txt Parsing</span>
+            </div>
+            <ul class="list-disc pl-4 space-y-1 text-[#6E625B] dark:text-[#A89F98]">
+              <li><strong>Bare numbered files (<code class="text-[#E57A63]">1.txt</code>, <code class="text-[#E57A63]">2.txt</code>, <code class="text-[#E57A63]">03.txt</code>):</strong> Extracts the exact chapter number and sorts numerically (<code class="text-[#E57A63]">1, 2, 3, ..., 10</code>).</li>
+              <li><strong>Smart title detection:</strong> If line 1 is <code class="text-[#E57A63]">Chapter X / Ch. X / Bab X</code> or a short standalone title (&lt;75 chars, not ending like a sentence), it becomes the chapter title and is stripped from body paragraphs; otherwise it defaults to <code class="text-[#E57A63]">Chapter X</code> and keeps all lines as body text.</li>
+            </ul>
+          </div>
+
+          <!-- Batch Settings (Translator & Duplicate Behavior) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">Batch Translator Name</label>
+              <input id="bulkTranslatorInput" type="text" placeholder="Lazy Mochi" class="w-full px-3.5 py-2 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">If Chapter # Already Exists</label>
+              <select id="bulkConflictMode" onchange="renderBulkQueueTable()" class="w-full px-3 py-2 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]">
+                <option value="overwrite">Overwrite existing chapter</option>
+                <option value="skip">Skip duplicate chapter #</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Live Editable Preview Queue -->
+          <div id="bulkQueueContainer" class="hidden space-y-3 pt-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-[#2A2320] dark:text-white">Queued Chapters Preview</span>
+                <span id="bulkQueueCountBadge" class="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-[#FCECE3] dark:bg-[#31262B] text-[#E57A63]">0 chapters</span>
+              </div>
+              <button type="button" onclick="clearBulkQueue()" class="text-[11px] font-semibold text-[#D94E4E] hover:underline">
+                Clear Queue
+              </button>
+            </div>
+
+            <div class="rounded-2xl border border-[#EFE4D8] dark:border-[#322C38] overflow-hidden">
+              <div class="max-h-80 overflow-y-auto divide-y divide-[#EFE4D8] dark:divide-[#2E2934]">
+                <div id="bulkQueueList"></div>
+              </div>
+            </div>
+
+            <button
+              id="publishBulkBtn"
+              type="button"
+              onclick="publishAllQueuedChapters()"
+              class="w-full py-2.5 rounded-xl bg-[#E57A63] hover:bg-[#D6674F] text-white font-bold transition-colors shadow-xs"
+            >
+              🚀 Publish All Queued Chapters
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MANAGE EXISTING SERIES & CHAPTERS -->
+    <section class="rounded-3xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] p-6 shadow-xs space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-extrabold text-[#2A2320] dark:text-white">Published Series Catalog</h2>
+          <p class="text-[11px] text-[#8C7F77] dark:text-[#A39A93]">Manage your series, preview chapters, or remove drafts.</p>
+        </div>
+        <span id="admSeriesTotalBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#FCECE3] dark:bg-[#31262B] text-[#E57A63]">0 Series</span>
+      </div>
+      <div id="adminCatalogList" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ACCOUNT / AUTH MODAL ==================== -->
+  <div id="utilityModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeUtilityModal()">
+    <div class="bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeUtilityModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#FDF9F3] dark:bg-[#2A2630] text-[#7B6F67] hover:text-[#E57A63] flex items-center justify-center font-bold">✕</button>
+      <div id="utilityModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== EDIT SERIES COVER MODAL ==================== -->
+  <div id="editCoverModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeEditCoverModal()">
+    <div class="bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] rounded-3xl max-w-md w-full p-6 shadow-2xl relative space-y-4">
+      <button onclick="closeEditCoverModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#FDF9F3] dark:bg-[#2A2630] text-[#7B6F67] hover:text-[#E57A63] flex items-center justify-center font-bold">✕</button>
+      <div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#E57A63]">Series Cover Manager</div>
+        <h3 id="editCoverModalTitle" class="font-display text-2xl font-bold text-[#2A2320] dark:text-white mt-0.5 truncate">Edit Series Cover</h3>
+      </div>
+
+      <div class="flex items-start gap-4">
+        <div id="editCoverPreviewBox" class="w-28 aspect-[2/3] rounded-2xl overflow-hidden shrink-0 border border-[#EFE4D8] dark:border-[#342F3B] shadow-sm flex items-center justify-center"></div>
+
+        <div class="flex-1 min-w-0 space-y-2.5 text-xs">
+          <div
+            id="editCoverDropZone"
+            ondragover="handleCoverDragOver(event, 'editCoverDropZone')"
+            ondragleave="handleCoverDragLeave(event, 'editCoverDropZone')"
+            ondrop="handleEditCoverDrop(event)"
+            class="rounded-2xl border-2 border-dashed border-[#DFC7BA] dark:border-[#3F3647] hover:border-[#E57A63] bg-[#FDF9F3] dark:bg-[#26222B] p-3 text-center transition-colors"
+          >
+            <div class="font-semibold text-[#3A302C] dark:text-[#EAE4DE]">Drop new cover here</div>
+            <div id="editCoverSizeInfo" class="text-[10.5px] text-[#8C7F77] dark:text-[#A39A93] mt-0.5">Max ~450×640px • Auto-compressed</div>
+            <label class="inline-block mt-2 px-3.5 py-1.5 rounded-xl bg-[#E57A63] hover:bg-[#D6674F] text-white text-[11px] font-bold cursor-pointer transition-colors">
+              📁 Choose Image
+              <input id="editCoverFileInput" type="file" accept="image/*" onchange="handleEditCoverFileSelect(event)" class="hidden" />
+            </label>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">Or Image URL</label>
+            <input
+              id="editCoverUrlInput"
+              type="text"
+              oninput="handleEditCoverUrlInput(this.value)"
+              placeholder="https://... (leave empty for gradient)"
+              class="w-full px-3 py-1.5 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] text-[11px] focus:outline-none focus:border-[#E57A63]"
+            />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1">Fallback Gradient Theme</label>
+            <select id="editCoverThemeSelect" onchange="updateEditCoverPreview()" class="w-full px-3 py-1.5 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] text-[11px] focus:outline-none focus:border-[#E57A63]">
+              <option value="peach">Sakura Peach &amp; Jade</option>
+              <option value="lavender">Misty Lavender &amp; Dusk</option>
+              <option value="gold">Imperial Amber &amp; Tea</option>
+              <option value="bamboo">Bamboo Forest Mist</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#EFE4D8] dark:border-[#322C38]">
+        <button type="button" onclick="clearEditCoverImage()" class="px-3 py-2 rounded-xl border border-[#EFE4D8] dark:border-[#342F3B] text-[11px] font-semibold text-[#D94E4E] hover:bg-[#FCECE3]">
+          Use Gradient Only
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeEditCoverModal()" class="px-3.5 py-2 rounded-xl border border-[#EFE4D8] dark:border-[#342F3B] text-xs font-semibold">
+            Cancel
+          </button>
+          <button type="button" id="saveEditCoverBtn" onclick="saveEditedSeriesCover()" class="px-4 py-2 rounded-xl bg-[#E57A63] hover:bg-[#D6674F] text-white text-xs font-bold shadow-xs">
+            Save Cover
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    if (!window.toggleTheme) {
+      window.toggleTheme = function () {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('lazy_mochi_theme', isDark ? 'dark' : 'light');
+        const icon = document.getElementById('themeIcon');
+        if (icon) icon.textContent = isDark ? '🌙' : '☀️';
+      };
+    }
+
+    // ==================== CLIENT-SIDE COVER COMPRESSION & PREVIEW ENGINE ====================
+    const ADMIN_COVER_THEMES = {
+      peach: { bg: 'linear-gradient(155deg, #F6D5CE 0%, #D9E6DF 52%, #9AB8A8 100%)', accent: '#E57A63' },
+      lavender: { bg: 'linear-gradient(155deg, #E2D9F3 0%, #F4DCE0 55%, #B8A9C9 100%)', accent: '#8C6BB1' },
+      gold: { bg: 'linear-gradient(155deg, #F9E4B7 0%, #F3C69F 55%, #C88A55 100%)', accent: '#D9822B' },
+      bamboo: { bg: 'linear-gradient(155deg, #D4EAD9 0%, #A9CEBA 55%, #65947E 100%)', accent: '#4A8B6F' }
+    };
+
+    window.uploadedNewCoverDataUrl = '';
+    window.editingCoverNovelId = null;
+    window.uploadedEditCoverDataUrl = '';
+
+    /**
+     * Resizes and compresses an uploaded cover image file client-side (max 450x640px,
+     * WebP with JPEG fallback, <= ~180KB) so it safely fits inside Cloud Firestore's 1MB
+     * document limit and localStorage.
+     */
+    function compressCoverImageFile(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          reject(new Error('Please select a valid image file (JPG, PNG, or WebP).'));
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Failed to read image file.'));
+        reader.onload = e => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Could not decode image.'));
+          img.onload = () => {
+            const maxW = 450;
+            const maxH = 640;
+            let targetW = img.width;
+            let targetH = img.height;
+
+            if (targetW > maxW || targetH > maxH) {
+              const ratio = Math.min(maxW / targetW, maxH / targetH);
+              targetW = Math.round(targetW * ratio);
+              targetH = Math.round(targetH * ratio);
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FDF9F3';
+            ctx.fillRect(0, 0, targetW, targetH);
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+
+            // Try WebP first, fall back to JPEG if browser lacks WebP encoding
+            let mime = 'image/webp';
+            let quality = 0.82;
+            let dataUrl = canvas.toDataURL(mime, quality);
+            if (!dataUrl.startsWith('data:image/webp')) {
+              mime = 'image/jpeg';
+              dataUrl = canvas.toDataURL(mime, quality);
+            }
+
+            // Step down quality if payload exceeds ~185KB
+            while (dataUrl.length > 250000 && quality > 0.42) {
+              quality -= 0.1;
+              dataUrl = canvas.toDataURL(mime, quality);
+            }
+
+            const approxKb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
+            resolve({ dataUrl, approxKb, width: targetW, height: targetH });
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderCoverPreviewInto(boxEl, imageSrc, themeKey) {
+      if (!boxEl) return;
+      const preset = ADMIN_COVER_THEMES[themeKey] || ADMIN_COVER_THEMES.peach;
+      boxEl.style.background = preset.bg;
+
+      if (imageSrc) {
+        boxEl.innerHTML = `<img src="${escapeAttr(imageSrc)}" alt="Cover Preview" class="w-full h-full object-cover" onerror="this.style.display='none'" />`;
+      } else {
+        boxEl.innerHTML = `
+          <svg viewBox="0 0 160 220" class="w-full h-full" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="118" cy="48" r="24" fill="#FFF8EF" opacity="0.55"/>
+            <path d="M0 165 Q45 125 90 158 T160 145 L160 220 L0 220 Z" fill="#5D736A" opacity="0.35"/>
+            <path d="M0 182 Q60 150 115 178 T160 170 L160 220 L0 220 Z" fill="#3D4F48" opacity="0.45"/>
+          </svg>
+        `;
+      }
+    }
+
+    window.handleCoverDragOver = function (event, zoneId) {
+      event.preventDefault();
+      const zone = document.getElementById(zoneId);
+      if (zone) zone.classList.add('border-[#E57A63]', 'bg-[#FCECE3]/40');
+    };
+
+    window.handleCoverDragLeave = function (event, zoneId) {
+      event.preventDefault();
+      const zone = document.getElementById(zoneId);
+      if (zone) zone.classList.remove('border-[#E57A63]', 'bg-[#FCECE3]/40');
+    };
+
+    window.handleNewCoverDrop = function (event) {
+      event.preventDefault();
+      handleCoverDragLeave(event, 'admNewCoverDropZone');
+      const file = event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file) processNewCoverFile(file);
+    };
+
+    window.handleNewCoverFileSelect = function (event) {
+      const file = event.target.files && event.target.files[0];
+      if (file) processNewCoverFile(file);
+      event.target.value = '';
+    };
+
+    async function processNewCoverFile(file) {
+      try {
+        const result = await compressCoverImageFile(file);
+        window.uploadedNewCoverDataUrl = result.dataUrl;
+        const urlInput = document.getElementById('admNovelCoverUrl');
+        if (urlInput) urlInput.value = '';
+        const infoEl = document.getElementById('admCoverSizeInfo');
+        if (infoEl) infoEl.textContent = `Ready • ${result.width}×${result.height}px (${result.approxKb} KB)`;
+        const clearBtn = document.getElementById('admClearCoverBtn');
+        if (clearBtn) clearBtn.classList.remove('hidden');
+        updateNewCoverPreview();
+        if (window.showToast) window.showToast(`Cover compressed (${result.approxKb} KB) & ready 🖼️`);
+      } catch (err) {
+        if (window.showToast) window.showToast(err.message || 'Could not process cover image.');
+      }
+    }
+
+    window.handleNewCoverUrlInput = function (val) {
+      if ((val || '').trim()) {
+        window.uploadedNewCoverDataUrl = '';
+        const infoEl = document.getElementById('admCoverSizeInfo');
+        if (infoEl) infoEl.textContent = 'External URL preview';
+        const clearBtn = document.getElementById('admClearCoverBtn');
+        if (clearBtn) clearBtn.classList.remove('hidden');
+      }
+      updateNewCoverPreview();
+    };
+
+    window.clearNewCoverSelection = function () {
+      window.uploadedNewCoverDataUrl = '';
+      const urlInput = document.getElementById('admNovelCoverUrl');
+      if (urlInput) urlInput.value = '';
+      const infoEl = document.getElementById('admCoverSizeInfo');
+      if (infoEl) infoEl.textContent = 'Auto-compressed for cloud';
+      const clearBtn = document.getElementById('admClearCoverBtn');
+      if (clearBtn) clearBtn.classList.add('hidden');
+      updateNewCoverPreview();
+    };
+
+    window.updateNewCoverPreview = function () {
+      const box = document.getElementById('admNewCoverPreview');
+      const themeKey = (document.getElementById('admNovelCoverTheme') || {}).value || 'peach';
+      const urlVal = ((document.getElementById('admNovelCoverUrl') || {}).value || '').trim();
+      const activeSrc = window.uploadedNewCoverDataUrl || urlVal;
+      renderCoverPreviewInto(box, activeSrc, themeKey);
+    };
+
+    // Wrap handleAdminCreateNovel so uploaded data URL is injected into admNovelCoverUrl right before creation
+    function bindCreateNovelCoverHook() {
+      if (typeof window.handleAdminCreateNovel === 'function' && !window._coverHookBound) {
+        const origCreateNovel = window.handleAdminCreateNovel;
+        window.handleAdminCreateNovel = async function (event) {
+          const urlInput = document.getElementById('admNovelCoverUrl');
+          if (urlInput && window.uploadedNewCoverDataUrl) {
+            urlInput.value = window.uploadedNewCoverDataUrl;
+          }
+          await origCreateNovel(event);
+          clearNewCoverSelection();
+          if (typeof window.renderQuickGenrePills === 'function') {
+            window.renderQuickGenrePills();
+          }
+          injectEditCoverButtonsIntoCatalog();
+        };
+        window._coverHookBound = true;
+      }
+    }
+
+    // ==================== EDIT COVER FOR EXISTING PUBLISHED SERIES ====================
+    window.openEditCoverModal = function (novelId) {
+      const novels = window.getAdminNovelsList ? window.getAdminNovelsList() : [];
+      const novel = novels.find(n => String(n.id) === String(novelId));
+      if (!novel) return;
+
+      window.editingCoverNovelId = novel.id;
+      window.uploadedEditCoverDataUrl = '';
+
+      const titleEl = document.getElementById('editCoverModalTitle');
+      if (titleEl) titleEl.textContent = novel.title;
+
+      const existingSrc = (novel.coverStyle && novel.coverStyle.coverImage) || '';
+      const urlInput = document.getElementById('editCoverUrlInput');
+      if (urlInput) {
+        urlInput.value = existingSrc.startsWith('data:') ? '' : existingSrc;
+      }
+      if (existingSrc.startsWith('data:')) {
+        window.uploadedEditCoverDataUrl = existingSrc;
+      }
+
+      const infoEl = document.getElementById('editCoverSizeInfo');
+      if (infoEl) {
+        infoEl.textContent = existingSrc.startsWith('data:')
+          ? 'Uploaded cover active'
+          : 'Max ~450×640px • Auto-compressed';
+      }
+
+      updateEditCoverPreview();
+      const modal = document.getElementById('editCoverModal');
+      if (modal) modal.classList.remove('hidden');
+    };
+
+    window.closeEditCoverModal = function () {
+      const modal = document.getElementById('editCoverModal');
+      if (modal) modal.classList.add('hidden');
+      window.editingCoverNovelId = null;
+      window.uploadedEditCoverDataUrl = '';
+    };
+
+    window.handleEditCoverDrop = function (event) {
+      event.preventDefault();
+      handleCoverDragLeave(event, 'editCoverDropZone');
+      const file = event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file) processEditCoverFile(file);
+    };
+
+    window.handleEditCoverFileSelect = function (event) {
+      const file = event.target.files && event.target.files[0];
+      if (file) processEditCoverFile(file);
+      event.target.value = '';
+    };
+
+    async function processEditCoverFile(file) {
+      try {
+        const result = await compressCoverImageFile(file);
+        window.uploadedEditCoverDataUrl = result.dataUrl;
+        const urlInput = document.getElementById('editCoverUrlInput');
+        if (urlInput) urlInput.value = '';
+        const infoEl = document.getElementById('editCoverSizeInfo');
+        if (infoEl) infoEl.textContent = `Ready • ${result.width}×${result.height}px (${result.approxKb} KB)`;
+        updateEditCoverPreview();
+      } catch (err) {
+        if (window.showToast) window.showToast(err.message || 'Could not process cover image.');
+      }
+    }
+
+    window.handleEditCoverUrlInput = function (val) {
+      if ((val || '').trim()) {
+        window.uploadedEditCoverDataUrl = '';
+      }
+      updateEditCoverPreview();
+    };
+
+    window.clearEditCoverImage = function () {
+      window.uploadedEditCoverDataUrl = '';
+      const urlInput = document.getElementById('editCoverUrlInput');
+      if (urlInput) urlInput.value = '';
+      const infoEl = document.getElementById('editCoverSizeInfo');
+      if (infoEl) infoEl.textContent = 'Using gradient cover';
+      updateEditCoverPreview();
+    };
+
+    window.updateEditCoverPreview = function () {
+      const box = document.getElementById('editCoverPreviewBox');
+      const themeKey = (document.getElementById('editCoverThemeSelect') || {}).value || 'peach';
+      const urlVal = ((document.getElementById('editCoverUrlInput') || {}).value || '').trim();
+      const activeSrc = window.uploadedEditCoverDataUrl || urlVal;
+      renderCoverPreviewInto(box, activeSrc, themeKey);
+    };
+
+    window.saveEditedSeriesCover = async function () {
+      if (!window.editingCoverNovelId) return;
+      const novels = window.getAdminNovelsList ? window.getAdminNovelsList() : [];
+      const novel = novels.find(n => String(n.id) === String(window.editingCoverNovelId));
+      if (!novel) return;
+
+      const themeKey = (document.getElementById('editCoverThemeSelect') || {}).value || 'peach';
+      const urlVal = ((document.getElementById('editCoverUrlInput') || {}).value || '').trim();
+      const activeSrc = window.uploadedEditCoverDataUrl || urlVal;
+      const preset = ADMIN_COVER_THEMES[themeKey] || ADMIN_COVER_THEMES.peach;
+
+      novel.coverStyle = activeSrc
+        ? { ...preset, coverImage: activeSrc }
+        : { ...preset };
+
+      const saveBtn = document.getElementById('saveEditCoverBtn');
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving...';
+      }
+
+      try {
+        // Persist updated novel cover via saveBulkChaptersToCatalog (0 new chapters triggers full novel save)
+        if (typeof window.saveBulkChaptersToCatalog === 'function') {
+          await window.saveBulkChaptersToCatalog(novel.id, []);
+        }
+        if (window.showToast) window.showToast(`Updated cover for "${novel.title}" 🖼️`);
+        closeEditCoverModal();
+        injectEditCoverButtonsIntoCatalog();
+      } catch (err) {
+        console.error('Failed to save cover:', err);
+        if (window.showToast) window.showToast('Could not save cover right now.');
+      } finally {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Save Cover';
+        }
+      }
+    };
+
+    function injectEditCoverButtonsIntoCatalog() {
+      const listEl = document.getElementById('adminCatalogList');
+      if (!listEl) return;
+
+      const cards = listEl.querySelectorAll(':scope > div');
+      cards.forEach(card => {
+        const openLink = card.querySelector('a[href*="novel.html?id="]');
+        const actionRow = openLink ? openLink.parentElement : null;
+        if (!openLink || !actionRow || actionRow.querySelector('.edit-cover-btn')) return;
+
+        const match = openLink.getAttribute('href').match(/id=([^&]+)/);
+        if (!match) return;
+        const novelId = decodeURIComponent(match[1]);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'edit-cover-btn px-3 py-1.5 rounded-xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] text-xs font-semibold text-[#E57A63] hover:border-[#E57A63] transition-colors';
+        btn.textContent = '🖼️ Edit Cover';
+        btn.onclick = () => openEditCoverModal(novelId);
+        actionRow.insertBefore(btn, openLink);
+      });
+    }
+
+    // ==================== BULK & SINGLE .TXT PARSER + QUEUE ENGINE ====================
+    window.bulkQueuedChapters = [];
+
+    window.switchPublishMode = function (mode) {
+      const isBulk = mode === 'bulk';
+      const singlePanel = document.getElementById('singleChapterPanel');
+      const bulkPanel = document.getElementById('bulkChapterPanel');
+      const btnSingle = document.getElementById('tabBtnSingle');
+      const btnBulk = document.getElementById('tabBtnBulk');
+
+      if (singlePanel) singlePanel.classList.toggle('hidden', isBulk);
+      if (bulkPanel) bulkPanel.classList.toggle('hidden', !isBulk);
+
+      if (btnSingle && btnBulk) {
+        btnSingle.className = isBulk
+          ? 'px-3 py-1.5 rounded-lg text-[#6E625B] dark:text-[#B5ADA6] hover:text-[#E57A63] transition-colors'
+          : 'px-3 py-1.5 rounded-lg bg-[#E57A63] text-white shadow-2xs transition-colors';
+        btnBulk.className = isBulk
+          ? 'px-3 py-1.5 rounded-lg bg-[#E57A63] text-white shadow-2xs transition-colors'
+          : 'px-3 py-1.5 rounded-lg text-[#6E625B] dark:text-[#B5ADA6] hover:text-[#E57A63] transition-colors';
+      }
+    };
+
+    window.onTargetSeriesChange = function () {
+      if (typeof window.prefillNextChapterNumber === 'function') {
+        window.prefillNextChapterNumber();
+      }
+      renderBulkQueueTable();
+    };
+
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    /**
+     * Extracts chapter number from bare filenames like "1.txt", "01.txt", "12.txt",
+     * as well as "Chapter 1.txt", "Ch. 2 - Title.txt", or "Bab 3.txt".
+     */
+    function parseChapterNumberFromFilename(fileName) {
+      const baseName = String(fileName || '').replace(/\.txt$/i, '').trim();
+      if (!baseName) return null;
+
+      // 1. Bare numeric filename: "1", "2", "01", "105"
+      if (/^\d+$/.test(baseName)) {
+        const parsed = parseInt(baseName, 10);
+        return parsed > 0 ? parsed : null;
+      }
+
+      // 2. Prefixed numeric filename: "Chapter 1", "Ch. 02", "Bab 3", "1 - Title"
+      const prefixed = baseName.match(/^(?:chapter|ch\.?|bab)?\s*(\d+)(?:\s*[:\-–—.].*)?$/i);
+      if (prefixed) {
+        const parsed = parseInt(prefixed[1], 10);
+        return parsed > 0 ? parsed : null;
+      }
+
+      return null;
+    }
+
+    /**
+     * Checks whether a line looks like a standalone chapter title rather than a story paragraph:
+     * - Explicitly starts with Chapter X / Ch. X / Bab X, OR
+     * - Short standalone line (< 75 chars) that does NOT end with sentence punctuation
+     *   such as period (.), comma (,), or closing quotes (", ', ”, ’).
+     */
+    function inspectFirstLineAsTitle(line, fallbackNum) {
+      const trimmed = String(line || '').trim();
+      if (!trimmed) return { isTitle: false };
+
+      // Explicit heading: "Chapter 1: Awakening", "Ch. 2 - The Forest", "Bab 3"
+      const explicitMatch = trimmed.match(/^(?:chapter|ch\.?|bab)\s*(\d+)(?:\s*[:\-–—.]\s*(.+))?$/i);
+      if (explicitMatch) {
+        const num = parseInt(explicitMatch[1], 10) || fallbackNum;
+        const subtitle = (explicitMatch[2] || '').trim();
+        return {
+          isTitle: true,
+          num,
+          title: subtitle ? `Chapter ${num}: ${subtitle}` : `Chapter ${num}`
+        };
+      }
+
+      // Short standalone title check (< 75 chars, doesn't end like a narrative sentence)
+      const endsLikeSentence = /[.,;"'”’。，；]$/.test(trimmed);
+      if (trimmed.length < 75 && !endsLikeSentence) {
+        // Strip optional leading number prefix like "1. The Beginning" or "1 - The Beginning"
+        const numPrefix = trimmed.match(/^(\d+)\s*[:\-–—.]\s*(.+)$/);
+        if (numPrefix) {
+          const num = parseInt(numPrefix[1], 10) || fallbackNum;
+          const subtitle = numPrefix[2].trim();
+          return {
+            isTitle: true,
+            num,
+            title: subtitle ? `Chapter ${num}: ${subtitle}` : `Chapter ${num}`
+          };
+        }
+        return {
+          isTitle: true,
+          num: fallbackNum,
+          title: `Chapter ${fallbackNum}: ${trimmed}`
+        };
+      }
+
+      return { isTitle: false };
+    }
+
+    function parseTxtIntoChapters(text, fileName, fallbackChapNum) {
+      const normalized = String(text || '').replace(/\r\n/g, '\n').trim();
+      if (!normalized) return [];
+
+      const lines = normalized.split('\n');
+      const headingRegex = /^(?:chapter|ch\.?|bab)\s*\d+(?:\s*[:\-–—.].*)?$/i;
+      const dividerRegex = /^-{3,}$/;
+
+      let headingCount = 0;
+      let dividerCount = 0;
+      for (const line of lines) {
+        const t = line.trim();
+        if (headingRegex.test(t)) headingCount++;
+        if (dividerRegex.test(t)) dividerCount++;
+      }
+
+      // Multi-chapter combined .txt file separated by explicit headings or '---'
+      if (headingCount >= 2 || dividerCount >= 1) {
+        const segments = [];
+        let currentHeading = '';
+        let currentLines = [];
+
+        const flushSegment = () => {
+          const paragraphs = currentLines.map(l => l.trim()).filter(Boolean);
+          if (paragraphs.length > 0) {
+            segments.push({ heading: currentHeading, paragraphs });
+          }
+          currentHeading = '';
+          currentLines = [];
+        };
+
+        for (const rawLine of lines) {
+          const trimmed = rawLine.trim();
+          if (dividerRegex.test(trimmed)) {
+            flushSegment();
+            continue;
+          }
+          if (headingRegex.test(trimmed)) {
+            if (currentLines.some(l => l.trim().length > 0) || currentHeading) {
+              flushSegment();
+            }
+            currentHeading = trimmed;
+            continue;
+          }
+          currentLines.push(rawLine);
+        }
+        flushSegment();
+
+        let nextNum = fallbackChapNum;
+        return segments.map(seg => {
+          let content = [...seg.paragraphs];
+          if (seg.heading) {
+            const inspected = inspectFirstLineAsTitle(seg.heading, nextNum);
+            const num = inspected.isTitle ? inspected.num : nextNum;
+            const title = inspected.isTitle ? inspected.title : `Chapter ${num}`;
+            nextNum = num + 1;
+            return { num, title, content };
+          }
+
+          if (content.length > 1) {
+            const firstCheck = inspectFirstLineAsTitle(content[0], nextNum);
+            if (firstCheck.isTitle) {
+              nextNum = firstCheck.num + 1;
+              return { num: firstCheck.num, title: firstCheck.title, content: content.slice(1) };
+            }
+          }
+
+          const num = nextNum++;
+          return { num, title: `Chapter ${num}`, content };
+        }).filter(ch => ch.content.length > 0);
+      }
+
+      // Standard 1-file = 1-chapter mode (including bare "1.txt", "2.txt", "01.txt")
+      let paragraphs = lines.map(l => l.trim()).filter(Boolean);
+      if (paragraphs.length === 0) return [];
+
+      const fileNum = parseChapterNumberFromFilename(fileName);
+      let chapterNum = fileNum !== null ? fileNum : fallbackChapNum;
+      let chapterTitle = `Chapter ${chapterNum}`;
+
+      // Inspect first non-empty line for a standalone title
+      if (paragraphs.length > 1) {
+        const firstLineInfo = inspectFirstLineAsTitle(paragraphs[0], chapterNum);
+        if (firstLineInfo.isTitle) {
+          // Keep bare filename number if present, otherwise adopt number from explicit heading
+          if (fileNum === null && firstLineInfo.num) {
+            chapterNum = firstLineInfo.num;
+            chapterTitle = firstLineInfo.title;
+          } else {
+            // Re-anchor title subtitle to the filename's exact chapter number
+            const strippedSubtitle = firstLineInfo.title.replace(/^Chapter\s+\d+\s*:\s*/i, '');
+            chapterTitle =
+              strippedSubtitle && !/^Chapter\s+\d+$/i.test(firstLineInfo.title)
+                ? `Chapter ${chapterNum}: ${strippedSubtitle}`
+                : `Chapter ${chapterNum}`;
+          }
+          paragraphs = paragraphs.slice(1);
+        }
+      }
+
+      return paragraphs.length > 0
+        ? [{ num: chapterNum, title: chapterTitle, content: paragraphs }]
+        : [];
+    }
+
+    function getSelectedSeriesExistingNums() {
+      const selectEl = document.getElementById('admChapNovelSelect');
+      if (!selectEl || !selectEl.value) return new Set();
+      const series = (window.getAdminNovelsList ? window.getAdminNovelsList() : []).find(
+        n => String(n.id) === String(selectEl.value)
+      );
+      if (!series || !Array.isArray(series.chapters)) return new Set();
+      return new Set(series.chapters.map(c => Number(c.num)));
+    }
+
+    function getNextExpectedChapterNum() {
+      const existing = getSelectedSeriesExistingNums();
+      let maxNum = 0;
+      existing.forEach(n => { if (n > maxNum) maxNum = n; });
+      window.bulkQueuedChapters.forEach(ch => { if (Number(ch.num) > maxNum) maxNum = Number(ch.num); });
+      return maxNum + 1;
+    }
+
+    window.handleSingleTxtFileLoad = async function (event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const text = await file.text();
+      const currentNum = Number(document.getElementById('admChapNum').value || 1);
+      const parsed = parseTxtIntoChapters(text, file.name, currentNum);
+
+      if (parsed.length === 0) {
+        if (window.showToast) window.showToast('The selected .txt file appears to be empty.');
+        event.target.value = '';
+        return;
+      }
+
+      const first = parsed[0];
+      document.getElementById('admChapNum').value = first.num;
+      document.getElementById('admChapTitle').value = first.title;
+      document.getElementById('admChapBody').value = first.content.join('\n\n');
+      if (typeof window.updateAdminParagraphCount === 'function') {
+        window.updateAdminParagraphCount();
+      }
+      if (window.showToast) {
+        window.showToast(
+          parsed.length > 1
+            ? `Loaded Ch. ${first.num} (${parsed.length - 1} more chapters detected — use Bulk .txt Upload tab!)`
+            : `Loaded "${first.title}" from ${file.name}`
+        );
+      }
+      event.target.value = '';
+    };
+
+    window.handleBulkDragOver = function (event) {
+      event.preventDefault();
+      const zone = document.getElementById('bulkDropZone');
+      if (zone) zone.classList.add('border-[#E57A63]', 'bg-[#FCECE3]/40');
+    };
+
+    window.handleBulkDragLeave = function (event) {
+      event.preventDefault();
+      const zone = document.getElementById('bulkDropZone');
+      if (zone) zone.classList.remove('border-[#E57A63]', 'bg-[#FCECE3]/40');
+    };
+
+    window.handleBulkDrop = function (event) {
+      event.preventDefault();
+      handleBulkDragLeave(event);
+      const files = Array.from(event.dataTransfer.files || []).filter(
+        f => f.name.toLowerCase().endsWith('.txt') || f.type === 'text/plain'
+      );
+      if (files.length === 0) {
+        if (window.showToast) window.showToast('Please drop valid .txt files.');
+        return;
+      }
+      processBulkTxtFiles(files);
+    };
+
+    window.handleBulkFilesSelected = function (event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length > 0) processBulkTxtFiles(files);
+      event.target.value = '';
+    };
+
+    async function processBulkTxtFiles(files) {
+      // Sort files numerically first (1.txt, 2.txt, 3.txt, ..., 10.txt) before parsing
+      const sortedFiles = [...files].sort((a, b) => {
+        const numA = parseChapterNumberFromFilename(a.name);
+        const numB = parseChapterNumberFromFilename(b.name);
+        if (numA !== null && numB !== null && numA !== numB) {
+          return numA - numB;
+        }
+        return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
+      });
+
+      let cursorNum = getNextExpectedChapterNum();
+      let addedCount = 0;
+
+      for (const file of sortedFiles) {
+        const text = await file.text();
+        const parsedList = parseTxtIntoChapters(text, file.name, cursorNum);
+        for (const ch of parsedList) {
+          window.bulkQueuedChapters.push(ch);
+          cursorNum = Math.max(cursorNum, Number(ch.num)) + 1;
+          addedCount++;
+        }
+      }
+
+      // Ensure final queue is strictly sorted numerically by chapter number (1, 2, 3, ..., 10)
+      window.bulkQueuedChapters.sort((a, b) => Number(a.num) - Number(b.num));
+      renderBulkQueueTable();
+
+      if (window.showToast) {
+        window.showToast(`Queued ${addedCount} chapter${addedCount === 1 ? '' : 's'} from ${sortedFiles.length} file${sortedFiles.length === 1 ? '' : 's'} 📄`);
+      }
+    }
+
+    window.updateQueuedChapterField = function (index, field, value) {
+      if (!window.bulkQueuedChapters[index]) return;
+      if (field === 'num') {
+        const nextNum = Math.max(1, parseInt(value, 10) || 1);
+        const prevNum = window.bulkQueuedChapters[index].num;
+        window.bulkQueuedChapters[index].num = nextNum;
+        // Keep default "Chapter X" title synced if user hasn't customized a subtitle
+        if (window.bulkQueuedChapters[index].title === `Chapter ${prevNum}`) {
+          window.bulkQueuedChapters[index].title = `Chapter ${nextNum}`;
+        }
+        window.bulkQueuedChapters.sort((a, b) => Number(a.num) - Number(b.num));
+        renderBulkQueueTable();
+      } else if (field === 'title') {
+        window.bulkQueuedChapters[index].title = value;
+      }
+    };
+
+    window.removeQueuedChapter = function (index) {
+      window.bulkQueuedChapters.splice(index, 1);
+      renderBulkQueueTable();
+    };
+
+    window.clearBulkQueue = function () {
+      window.bulkQueuedChapters = [];
+      renderBulkQueueTable();
+    };
+
+    window.renderBulkQueueTable = function () {
+      const container = document.getElementById('bulkQueueContainer');
+      const listEl = document.getElementById('bulkQueueList');
+      const badgeEl = document.getElementById('bulkQueueCountBadge');
+      const publishBtn = document.getElementById('publishBulkBtn');
+      if (!container || !listEl) return;
+
+      if (window.bulkQueuedChapters.length === 0) {
+        container.classList.add('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      const existingNums = getSelectedSeriesExistingNums();
+      const conflictMode = (document.getElementById('bulkConflictMode') || {}).value || 'overwrite';
+
+      let publishableCount = 0;
+      listEl.innerHTML = window.bulkQueuedChapters.map((ch, idx) => {
+        const isDuplicate = existingNums.has(Number(ch.num));
+        const willSkip = isDuplicate && conflictMode === 'skip';
+        if (!willSkip) publishableCount++;
+
+        const statusBadge = isDuplicate
+          ? (willSkip
+              ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 shrink-0">Skip (Exists)</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FCECE3] dark:bg-[#33262B] text-[#E57A63] shrink-0">Overwrite</span>`)
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 shrink-0">New</span>`;
+
+        return `
+          <div class="p-3 bg-[#FDF9F3]/70 dark:bg-[#242029] flex flex-col sm:flex-row sm:items-center gap-2.5 ${willSkip ? 'opacity-60' : ''}">
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[11px] font-bold text-[#8C7F77]">Ch.</span>
+              <input
+                type="number"
+                min="1"
+                value="${Number(ch.num)}"
+                onchange="updateQueuedChapterField(${idx}, 'num', this.value)"
+                class="w-16 px-2 py-1 rounded-lg bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#342F3B] text-xs font-bold focus:outline-none focus:border-[#E57A63]"
+              />
+            </div>
+
+            <input
+              type="text"
+              value="${escapeAttr(ch.title)}"
+              oninput="updateQueuedChapterField(${idx}, 'title', this.value)"
+              placeholder="Chapter title"
+              class="flex-1 min-w-0 px-2.5 py-1 rounded-lg bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#342F3B] text-xs font-semibold focus:outline-none focus:border-[#E57A63]"
+            />
+
+            <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+              <span class="text-[10.5px] text-[#8C7F77] dark:text-[#A39A93]">${ch.content.length} para.</span>
+              ${statusBadge}
+              <button
+                type="button"
+                onclick="removeQueuedChapter(${idx})"
+                title="Remove from queue"
+                class="w-6 h-6 rounded-lg bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#342F3B] text-[#9B8E85] hover:text-[#D94E4E] flex items-center justify-center font-bold"
+              >✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (badgeEl) {
+        badgeEl.textContent = `${window.bulkQueuedChapters.length} queued (${publishableCount} to publish)`;
+      }
+      if (publishBtn) {
+        publishBtn.disabled = publishableCount === 0;
+        publishBtn.textContent = `🚀 Publish All Queued Chapters (${publishableCount})`;
+      }
+    };
+
+    window.publishAllQueuedChapters = async function () {
+      const selectEl = document.getElementById('admChapNovelSelect');
+      const novelId = selectEl ? Number(selectEl.value) : 0;
+      if (!novelId) {
+        if (window.showToast) window.showToast('Please select a target series first.');
+        return;
+      }
+      if (window.bulkQueuedChapters.length === 0) return;
+
+      const translator = (document.getElementById('bulkTranslatorInput').value || '').trim() || 'Lazy Mochi';
+      const conflictMode = (document.getElementById('bulkConflictMode') || {}).value || 'overwrite';
+      const publishBtn = document.getElementById('publishBulkBtn');
+
+      const chaptersPayload = window.bulkQueuedChapters.map(ch => ({
+        num: Number(ch.num),
+        title: (ch.title || `Chapter ${ch.num}`).trim(),
+        time: 'Just now',
+        translator,
+        note: '',
+        content: ch.content
+      }));
+
+      if (publishBtn) {
+        publishBtn.disabled = true;
+        publishBtn.textContent = 'Publishing batch...';
+      }
+
+      try {
+        if (typeof window.saveBulkChaptersToCatalog === 'function') {
+          const result = await window.saveBulkChaptersToCatalog(novelId, chaptersPayload, { conflictMode });
+          window.bulkQueuedChapters = [];
+          renderBulkQueueTable();
+          if (typeof window.prefillNextChapterNumber === 'function') {
+            window.prefillNextChapterNumber();
+          }
+          if (window.showToast) {
+            window.showToast(
+              `Published ${result.publishedCount} chapter${result.publishedCount === 1 ? '' : 's'}${result.skippedCount ? ` (${result.skippedCount} skipped)` : ''} 🚀`
+            );
+          }
+        } else {
+          if (window.showToast) window.showToast('Catalog sync module is still loading. Please try again.');
+        }
+      } catch (err) {
+        console.error('Bulk publish error:', err);
+        if (window.showToast) window.showToast('Failed to publish queued chapters.');
+      } finally {
+        if (publishBtn) {
+          publishBtn.disabled = false;
+          publishBtn.textContent = '🚀 Publish All Queued Chapters';
+        }
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const icon = document.getElementById('themeIcon');
+      if (icon && document.documentElement.classList.contains('dark')) icon.textContent = '🌙';
+      renderSiteGenresManager();
+      renderQuickGenrePills();
+      updateNewCoverPreview();
+      bindCreateNovelCoverHook();
+      injectEditCoverButtonsIntoCatalog();
+
+      const catalogListEl = document.getElementById('adminCatalogList');
+      if (catalogListEl && typeof MutationObserver !== 'undefined') {
+        const observer = new MutationObserver(() => {
+          bindCreateNovelCoverHook();
+          injectEditCoverButtonsIntoCatalog();
+        });
+        observer.observe(catalogListEl, { childList: true });
+      }
+    });
+
+    // ==================== SITE GENRES & QUICK GENRE PILLS ENGINE ====================
+    function getActiveSiteGenresList() {
+      if (Array.isArray(window.SITE_GENRES) && window.SITE_GENRES.length > 0) {
+        return window.SITE_GENRES;
+      }
+      if (Array.isArray(window.DEFAULT_SITE_GENRES) && window.DEFAULT_SITE_GENRES.length > 0) {
+        return window.DEFAULT_SITE_GENRES;
+      }
+      return ['Xianxia/Wuxia', 'Romance', 'System', 'Historical', 'Slice of Life', 'Comedy', 'Transmigration'];
+    }
+
+    function escapeHtmlSafe(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.renderSiteGenresManager = function () {
+      const listEl = document.getElementById('siteGenresPillsList');
+      if (!listEl) return;
+      const genres = getActiveSiteGenresList();
+
+      listEl.innerHTML = genres.map((genre, idx) => `
+        <span class="inline-flex items-center gap-1.5 pl-3 pr-2 py-1 rounded-full text-xs font-semibold bg-[#FCECE3] dark:bg-[#31262B] text-[#E57A63] border border-[#F5DACE] dark:border-[#42323A]">
+          <span>${escapeHtmlSafe(genre)}</span>
+          <button
+            type="button"
+            onclick="handleRemoveSiteGenre(${idx})"
+            title="Remove ${escapeHtmlSafe(genre)}"
+            class="w-4 h-4 rounded-full hover:bg-[#E57A63] hover:text-white flex items-center justify-center text-[11px] font-bold transition-colors"
+          >×</button>
+        </span>
+      `).join('');
+    };
+
+    window.handleAddSiteGenre = async function (event) {
+      event.preventDefault();
+      const input = document.getElementById('newSiteGenreInput');
+      if (!input) return;
+      const newGenre = input.value.trim();
+      if (!newGenre) return;
+
+      const current = [...getActiveSiteGenresList()];
+      const alreadyExists = current.some(g => g.toLowerCase() === newGenre.toLowerCase());
+      if (alreadyExists) {
+        if (window.showToast) window.showToast(`"${newGenre}" is already in Site Genres.`);
+        input.value = '';
+        return;
+      }
+
+      const updated = [...current, newGenre];
+      input.value = '';
+
+      if (typeof window.saveSiteGenres === 'function') {
+        try {
+          await window.saveSiteGenres(updated);
+          if (window.showToast) window.showToast(`Added genre "${newGenre}" 🏷️`);
+        } catch (err) {
+          if (window.showToast) window.showToast('Saved locally; cloud sync will retry.');
+        }
+      } else {
+        window.SITE_GENRES = updated;
+        renderSiteGenresManager();
+        renderQuickGenrePills();
+      }
+    };
+
+    window.handleRemoveSiteGenre = async function (index) {
+      const current = [...getActiveSiteGenresList()];
+      if (current.length <= 1) {
+        if (window.showToast) window.showToast('At least one genre must remain active.');
+        return;
+      }
+      const removed = current.splice(index, 1)[0];
+
+      if (typeof window.saveSiteGenres === 'function') {
+        try {
+          await window.saveSiteGenres(current);
+          if (window.showToast) window.showToast(`Removed genre "${removed}"`);
+        } catch (err) {
+          if (window.showToast) window.showToast('Updated locally; cloud sync will retry.');
+        }
+      } else {
+        window.SITE_GENRES = current;
+        renderSiteGenresManager();
+        renderQuickGenrePills();
+      }
+    };
+
+    window.handleResetSiteGenres = async function () {
+      const defaults = Array.isArray(window.DEFAULT_SITE_GENRES)
+        ? [...window.DEFAULT_SITE_GENRES]
+        : ['Xianxia/Wuxia', 'Romance', 'System', 'Historical', 'Slice of Life', 'Comedy', 'Transmigration'];
+
+      if (typeof window.saveSiteGenres === 'function') {
+        try {
+          await window.saveSiteGenres(defaults);
+          if (window.showToast) window.showToast('Site genres reset to defaults ↺');
+        } catch (err) {
+          if (window.showToast) window.showToast('Reset locally.');
+        }
+      } else {
+        window.SITE_GENRES = defaults;
+        renderSiteGenresManager();
+        renderQuickGenrePills();
+      }
+    };
+
+    window.renderQuickGenrePills = function () {
+      const container = document.getElementById('quickGenrePillsContainer');
+      const tagsInput = document.getElementById('admNovelTags');
+      if (!container) return;
+
+      const selectedTags = (tagsInput ? tagsInput.value : '')
+        .split(',')
+        .map(t => t.trim().toLowerCase())
+        .filter(Boolean);
+
+      const genres = getActiveSiteGenresList();
+      container.innerHTML = genres.map((genre, idx) => {
+        const isSelected = selectedTags.includes(genre.toLowerCase());
+        return `
+          <button
+            type="button"
+            onclick="toggleQuickGenreTag(${idx})"
+            class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors border ${
+              isSelected
+                ? 'bg-[#E57A63] text-white border-[#E57A63] shadow-2xs'
+                : 'bg-[#FDF9F3] dark:bg-[#26222B] text-[#6E625B] dark:text-[#C5BDB6] border-[#EFE4D8] dark:border-[#342F3B] hover:border-[#E57A63] hover:text-[#E57A63]'
+            }"
+          >
+            ${isSelected ? '✓ ' : '+ '}${escapeHtmlSafe(genre)}
+          </button>
+        `;
+      }).join('');
+    };
+
+    window.toggleQuickGenreTag = function (genreIndex) {
+      const tagsInput = document.getElementById('admNovelTags');
+      const genres = getActiveSiteGenresList();
+      const targetGenre = genres[genreIndex];
+      if (!tagsInput || !targetGenre) return;
+
+      const currentTags = tagsInput.value
+        .split(',')
+        .map(t => t.trim())
+        .filter(Boolean);
+
+      const existingIdx = currentTags.findIndex(t => t.toLowerCase() === targetGenre.toLowerCase());
+      if (existingIdx !== -1) {
+        currentTags.splice(existingIdx, 1);
+      } else {
+        currentTags.push(targetGenre);
+      }
+
+      tagsInput.value = currentTags.join(', ');
+      renderQuickGenrePills();
+    };
+
+    window.addEventListener('lazyMochiGenresUpdated', () => {
+      renderSiteGenresManager();
+      renderQuickGenrePills();
+    });
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

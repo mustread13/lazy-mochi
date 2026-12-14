@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter Reader — Lazy Mochi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '.dark'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+    if (localStorage.getItem('lazy_mochi_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .glossary-term { border-bottom: 1.5px dashed #E57A63; cursor: help; color: inherit; font-weight: 500; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .toast-enter { animation: slideUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-[#FDF9F3] text-[#3A302C] dark:bg-[#161418] dark:text-[#EAE4DE] transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-[#FDF9F3]/95 dark:bg-[#161418]/95 backdrop-blur-md border-b border-[#EFE4D8] dark:border-[#2A2630]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 shrink-0 group">
+        <div class="w-9 h-7 flex items-center justify-center">
+          <svg viewBox="0 0 120 92" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M46 58C46 40 65 30 85 33C103 36 112 50 110 66C108 77 97 82 81 82H48C38 82 32 76 34 67C35 61 40 58 46 58Z" fill="#323034" stroke="#1E1C20" stroke-width="3" stroke-linecap="round"/>
+            <path d="M21 52C19 37 29 27 45 27C61 27 72 37 70 52C68 65 57 71 45 71C33 71 23 65 21 52Z" fill="#363338" stroke="#1E1C20" stroke-width="3"/>
+            <path d="M23 36L19 19C18.5 17 20.5 15.5 22.5 16.5L36 25" fill="#363338" stroke="#1E1C20" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M53 25L65 14C66.8 12.5 69.5 13.8 69 16.2L66 35" fill="#363338" stroke="#1E1C20" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M31 67C39 72 53 72 62 66" stroke="#D94E4E" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="46.5" cy="73.5" r="4.5" fill="#F5B841" stroke="#1E1C20" stroke-width="2"/>
+            <path d="M29 48C32 52 37 52 40 48" stroke="#181619" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M51 48C54 52 59 52 62 48" stroke="#181619" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="text-base font-extrabold tracking-tight text-[#2A2320] dark:text-white group-hover:text-[#E57A63] transition-colors">Lazy Mochi</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTheme()" aria-label="Toggle theme" class="w-11 h-6 rounded-full bg-[#EFE6DC] dark:bg-[#2D2834] border border-[#E2D6C9] dark:border-[#3F3947] p-0.5 flex items-center transition-colors relative shrink-0">
+          <span class="w-5 h-5 rounded-full bg-white dark:bg-[#161418] shadow-xs flex items-center justify-center text-[11px] transform transition-transform duration-300 dark:translate-x-5">
+            <span id="themeIcon">☀️</span>
+          </span>
+        </button>
+        <button id="loginBtn" onclick="openLoginModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] text-xs font-semibold text-[#3A302C] dark:text-[#EAE4DE] transition-colors shrink-0">
+          <svg class="w-4 h-4 text-[#6E625B] dark:text-[#B5ADA6]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" /><path stroke-linecap="round" d="M5 20a7 7 0 0 1 14 0" />
+          </svg>
+          <span id="loginLabel">Log In</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== DEDICATED CHAPTER READER VIEW ==================== -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8">
+    <!-- Reader Top Controls -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[#EFE4D8] dark:border-[#2E2934]">
+      <a id="backToNovelLink" href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] text-xs font-semibold hover:border-[#E57A63] transition-colors">
+        ← Series Page
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button onclick="changeReaderFontSize(-2)" class="w-8 h-8 rounded-lg bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] text-xs font-bold hover:border-[#E57A63]" title="Decrease Font Size">A-</button>
+        <button onclick="changeReaderFontSize(2)" class="w-8 h-8 rounded-lg bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] text-xs font-bold hover:border-[#E57A63]" title="Increase Font Size">A+</button>
+        <button id="glossaryToggleBtn" onclick="toggleGlossary()" class="px-3 py-1.5 rounded-lg bg-[#FCECE3] dark:bg-[#2F252B] text-[#E57A63] text-xs font-semibold">
+          Glossary Notes: ON
+        </button>
+      </div>
+    </div>
+
+    <!-- Chapter Header -->
+    <div class="text-center mb-8 space-y-2">
+      <a id="readerNovelTitle" href="index.html" class="inline-block text-xs font-bold uppercase tracking-wider text-[#E57A63] hover:underline"></a>
+      <h1 id="readerChapterTitle" class="text-2xl sm:text-3xl font-extrabold text-[#2A2320] dark:text-white"></h1>
+      <div id="readerMeta" class="text-xs text-[#8C7F77] dark:text-[#A39A93]"></div>
+    </div>
+
+    <!-- Chapter Navigation Bar Top -->
+    <div class="flex items-center justify-between gap-2 mb-6">
+      <button id="prevChapTop" onclick="navigateChapter(-1)" class="px-4 py-2 rounded-xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] text-xs font-semibold disabled:opacity-40 hover:border-[#E57A63]">
+        ← Previous Chapter
+      </button>
+      <select id="chapterSelect" onchange="selectChapterFromDropdown(this.value)" class="px-3 py-2 rounded-xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] text-xs font-medium max-w-[200px] sm:max-w-xs"></select>
+      <button id="nextChapTop" onclick="navigateChapter(1)" class="px-4 py-2 rounded-xl bg-[#E57A63] text-white text-xs font-semibold disabled:opacity-40 hover:bg-[#D6674F]">
+        Next Chapter →
+      </button>
+    </div>
+
+    <!-- Translated Chapter Body -->
+    <article id="readerContent" class="font-serif bg-white dark:bg-[#1B181E] border border-[#EFE4D8] dark:border-[#2E2934] rounded-3xl p-6 sm:p-10 shadow-xs leading-relaxed space-y-5 text-[18px] text-[#2F2723] dark:text-[#E5DFD9]">
+      <p class="text-center text-sm font-sans text-[#8C7F77]">Loading chapter...</p>
+    </article>
+
+    <!-- Translator's Note Box -->
+    <div class="mt-6 rounded-2xl bg-[#FCECE3]/70 dark:bg-[#231E24] border border-[#F5DACE] dark:border-[#342B35] p-4 flex items-start gap-3">
+      <div class="w-11 h-9 shrink-0 flex items-center justify-center">
+        <svg viewBox="0 0 120 92" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lazy Mochi Black Cat Icon">
+          <path d="M46 58C46 40 65 30 85 33C103 36 112 50 110 66C108 77 97 82 81 82H48C38 82 32 76 34 67C35 61 40 58 46 58Z" fill="#323034" stroke="#1E1C20" stroke-width="3" stroke-linecap="round"/>
+          <path d="M68 37C81 36 94 41 101 50" stroke="#574B46" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+          <path d="M106 64C112 69 110 81 97 82C86 83 80 77 82 71C84 66 91 66 93 70" fill="#323034" stroke="#1E1C20" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="75" cy="78" rx="7" ry="4.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.5"/>
+          <path d="M21 52C19 37 29 27 45 27C61 27 72 37 70 52C68 65 57 71 45 71C33 71 23 65 21 52Z" fill="#363338" stroke="#1E1C20" stroke-width="3"/>
+          <path d="M23 36L19 19C18.5 17 20.5 15.5 22.5 16.5L36 25" fill="#363338" stroke="#1E1C20" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M24 33L22 22L32 27" fill="#F29B9B"/>
+          <path d="M53 25L65 14C66.8 12.5 69.5 13.8 69 16.2L66 35" fill="#363338" stroke="#1E1C20" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M56 26L65 18L64 31" fill="#F29B9B"/>
+          <path d="M31 67C39 72 53 72 62 66" stroke="#D94E4E" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="46.5" cy="73.5" r="4.5" fill="#F5B841" stroke="#1E1C20" stroke-width="2"/>
+          <line x1="43" y1="73.5" x2="50" y2="73.5" stroke="#1E1C20" stroke-width="1.5"/>
+          <ellipse cx="32" cy="75" rx="9" ry="5.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.6"/>
+          <ellipse cx="57" cy="76" rx="9.5" ry="5.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.6"/>
+          <path d="M29 48C32 52 37 52 40 48" stroke="#181619" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M51 48C54 52 59 52 62 48" stroke="#181619" stroke-width="2.6" stroke-linecap="round"/>
+          <ellipse cx="29" cy="54" rx="4.2" ry="2.4" fill="#E87A7A" opacity="0.55"/>
+          <ellipse cx="62" cy="54" rx="4.2" ry="2.4" fill="#E87A7A" opacity="0.55"/>
+          <ellipse cx="45.5" cy="53.5" rx="2.5" ry="1.8" fill="#F4979C"/>
+          <path d="M41.5 56.5C43 58.5 45 58.5 45.5 56.5C46 58.5 48 58.5 49.5 56.5" stroke="#181619" stroke-width="2" stroke-linecap="round"/>
+          <line x1="14" y1="50" x2="23" y2="51" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="13" y1="55" x2="22" y2="55" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="68" y1="51" x2="77" y2="50" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="69" y1="55" x2="78" y2="55" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="text-xs space-y-1">
+        <div class="font-bold text-[#2A2320] dark:text-white">Lazy Mochi Translator's Note</div>
+        <p id="readerTranslatorNote" class="text-[#6E625B] dark:text-[#B5ADA6] leading-relaxed"></p>
+      </div>
+    </div>
+
+    <!-- Chapter Navigation Bar Bottom -->
+    <div class="flex items-center justify-between gap-2 mt-6 pt-4 border-t border-[#EFE4D8] dark:border-[#2E2934]">
+      <button id="prevChapBottom" onclick="navigateChapter(-1)" class="px-4 py-2.5 rounded-xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] text-xs font-semibold disabled:opacity-40 hover:border-[#E57A63]">
+        ← Previous Chapter
+      </button>
+      <a id="bottomNovelIndexLink" href="index.html" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#7B6F67] hover:text-[#E57A63]">
+        Table of Contents
+      </a>
+      <button id="nextChapBottom" onclick="navigateChapter(1)" class="px-4 py-2.5 rounded-xl bg-[#E57A63] text-white text-xs font-semibold disabled:opacity-40 hover:bg-[#D6674F]">
+        Next Chapter →
+      </button>
+    </div>
+
+    <!-- Live Chapter Comments Section -->
+    <div class="mt-8 pt-6 border-t border-[#EFE4D8] dark:border-[#2E2934] space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-[#2A2320] dark:text-white flex items-center gap-2">
+          <span>💬</span>
+          <span>Reader Comments</span>
+          <span id="chapterCommentCount" class="px-2 py-0.5 rounded-full text-[11px] bg-[#FCECE3] dark:bg-[#31262B] text-[#E57A63]">0</span>
+        </h3>
+      </div>
+
+      <form onsubmit="submitChapterComment(event)" class="bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] rounded-2xl p-4 space-y-3">
+        <textarea
+          id="chapterCommentInput"
+          rows="3"
+          required
+          placeholder="Share your thoughts on this chapter..."
+          class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] text-xs text-[#3A302C] dark:text-[#EAE4DE] placeholder-[#A2958C] focus:outline-none focus:border-[#E57A63] resize-none"
+        ></textarea>
+        <div class="flex items-center justify-between gap-2">
+          <span id="commentAuthorHint" class="text-[11px] text-[#8C7F77] dark:text-[#A39A93]"></span>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#E57A63] hover:bg-[#D6674F] text-white text-xs font-bold transition-colors">
+            Post Comment
+          </button>
+        </div>
+      </form>
+
+      <div id="chapterCommentsList" class="space-y-3"></div>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-12 border-t border-[#EFE4D8] dark:border-[#2A2630] bg-white/60 dark:bg-[#161418]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8C7F77] dark:text-[#A39A93]">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-[#2A2320] dark:text-white">Lazy Mochi</span>
+        <span>• Cozy English Translations of Chinese Webnovels</span>
+      </div>
+      <a href="index.html" class="hover:text-[#E57A63]">Back to Home</a>
+    </div>
+  </footer>
+
+  <!-- ==================== ACCOUNT / AUTH MODAL ==================== -->
+  <div id="utilityModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeUtilityModal()">
+    <div class="bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeUtilityModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#FDF9F3] dark:bg-[#2A2630] text-[#7B6F67] hover:text-[#E57A63] flex items-center justify-center font-bold">✕</button>
+      <div id="utilityModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    if (!window.toggleTheme) {
+      window.toggleTheme = function () {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('lazy_mochi_theme', isDark ? 'dark' : 'light');
+        const icon = document.getElementById('themeIcon');
+        if (icon) icon.textContent = isDark ? '🌙' : '☀️';
+      };
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      const icon = document.getElementById('themeIcon');
+      if (icon && document.documentElement.classList.contains('dark')) icon.textContent = '🌙';
+    });
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
