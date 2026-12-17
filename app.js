@@ -3186,3 +3186,56 @@ if (document.readyState === 'loading') {
 } else {
   initKofiWidget();
 }
+
+// ==================== HAMBURGER MENU & SEARCH OVERLAY ====================
+const SEARCH_TARGET_PAGE = 'index.html'; // Ganti ke 'novels.html' jika halaman daftar novelmu terpisah
+
+window.syncMobileThemeLabel = function () {
+  const isDark = document.documentElement.classList.contains('dark');
+  const icon = document.getElementById('themeIconMobile');
+  const label = document.getElementById('themeLabelMobile');
+  if (icon) icon.textContent = isDark ? '🌙' : '☀️';
+  if (label) label.textContent = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+};
+
+window.toggleMobileMenu = function (open) {
+  const drawer = document.getElementById('mobileNavDrawer');
+  const backdrop = document.getElementById('mobileNavBackdrop');
+  const btn = document.getElementById('mobileMenuBtn');
+  if (!drawer || !backdrop) return;
+  backdrop.classList.toggle('hidden', !open);
+  drawer.classList.toggle('translate-x-full', !open);
+  if (btn) btn.setAttribute('aria-expanded', String(open));
+  if (open) syncMobileThemeLabel();
+};
+
+window.openSearchOverlay = function () {
+  const overlay = document.getElementById('searchOverlay');
+  const input = document.getElementById('headerSearchInput');
+  if (!overlay) return;
+  toggleMobileMenu(false);
+  overlay.classList.remove('hidden');
+  setTimeout(() => input?.focus(), 40);
+};
+
+window.closeSearchOverlay = function () {
+  const overlay = document.getElementById('searchOverlay');
+  if (overlay) overlay.classList.add('hidden');
+};
+
+window.handleHeaderSearch = function (event) {
+  event.preventDefault();
+  const input = document.getElementById('headerSearchInput');
+  const query = (input?.value || '').trim();
+  if (!query) return;
+  window.location.href = `${SEARCH_TARGET_PAGE}?q=${encodeURIComponent(query)}`;
+};
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    toggleMobileMenu(false);
+    closeSearchOverlay();
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => syncMobileThemeLabel());
