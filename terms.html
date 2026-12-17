@@ -562,6 +562,115 @@
         if (hostEl) hostEl.textContent = host;
       }
     });
+    (function () {
+    const SEARCH_TARGET_PAGE = 'index.html'; // Ganti ke 'novels.html' jika halaman daftar novel terpisah
+
+    function ensureAtBodyRoot(id) {
+      const el = document.getElementById(id);
+      // Cegah bug position:fixed terjebak di dalam <header> yang pakai backdrop-blur
+      if (el && el.parentElement !== document.body) {
+        document.body.appendChild(el);
+      }
+      return el;
+    }
+
+    window.syncMobileThemeLabel = function () {
+      const isDark = document.documentElement.classList.contains('dark');
+      const icon = document.getElementById('themeIconMobile');
+      const label = document.getElementById('themeLabelMobile');
+      if (icon) icon.textContent = isDark ? '🌙' : '☀️';
+      if (label) label.textContent = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+    };
+
+    window.toggleMobileMenu = function (open) {
+      const drawer = ensureAtBodyRoot('mobileNavDrawer');
+      const backdrop = ensureAtBodyRoot('mobileNavBackdrop');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (!drawer || !backdrop) {
+        console.warn('Lazy Mochi: #mobileNavDrawer atau #mobileNavBackdrop belum ada di halaman ini.');
+        return;
+      }
+      const isOpen = Boolean(open);
+      backdrop.classList.toggle('hidden', !isOpen);
+      backdrop.style.display = isOpen ? 'block' : 'none';
+      drawer.classList.toggle('translate-x-full', !isOpen);
+      drawer.style.transform = isOpen ? 'translateX(0)' : 'translateX(100%)';
+      if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) window.syncMobileThemeLabel();
+    };
+
+    window.openSearchOverlay = function () {
+      const overlay = ensureAtBodyRoot('searchOverlay');
+      const input = document.getElementById('headerSearchInput');
+      if (!overlay) {
+        console.warn('Lazy Mochi: #searchOverlay belum ada di halaman ini.');
+        return;
+      }
+      window.toggleMobileMenu(false);
+      overlay.classList.remove('hidden');
+      overlay.style.display = 'flex';
+      // Panggil focus langsung di dalam event klik supaya keyboard iOS/Android mau muncul
+      if (input) input.focus();
+    };
+
+    window.closeSearchOverlay = function () {
+      const overlay = document.getElementById('searchOverlay');
+      if (!overlay) return;
+      overlay.classList.add('hidden');
+      overlay.style.display = 'none';
+    };
+
+    window.handleHeaderSearch = function (event) {
+      if (event) event.preventDefault();
+      const input = document.getElementById('headerSearchInput');
+      const query = (input && input.value ? input.value : '').trim();
+      if (!query) return;
+      window.location.href = `${SEARCH_TARGET_PAGE}?q=${encodeURIComponent(query)}`;
+    };
+
+    function bindHeaderControls() {
+      const searchBtn = document.getElementById('searchToggleBtn');
+      const menuBtn = document.getElementById('mobileMenuBtn');
+      const backdrop = ensureAtBodyRoot('mobileNavBackdrop');
+      ensureAtBodyRoot('mobileNavDrawer');
+      ensureAtBodyRoot('searchOverlay');
+
+      // Override onclick supaya tidak double-fire dan aman di semua browser HP
+      if (searchBtn) {
+        searchBtn.style.touchAction = 'manipulation';
+        searchBtn.onclick = function (e) {
+          e.preventDefault();
+          window.openSearchOverlay();
+        };
+      }
+      if (menuBtn) {
+        menuBtn.style.touchAction = 'manipulation';
+        menuBtn.onclick = function (e) {
+          e.preventDefault();
+          window.toggleMobileMenu(true);
+        };
+      }
+      if (backdrop) {
+        backdrop.onclick = function () {
+          window.toggleMobileMenu(false);
+        };
+      }
+      window.syncMobileThemeLabel();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindHeaderControls);
+    } else {
+      bindHeaderControls();
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        window.toggleMobileMenu(false);
+        window.closeSearchOverlay();
+      }
+    });
+  })();
   </script>
   <script type="module" src="app.js"></script>
 </body>
