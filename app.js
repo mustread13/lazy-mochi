@@ -2882,3 +2882,154 @@ window.addEventListener("DOMContentLoaded", () => {
   initReaderPage();
   initCloudServices();
 });
+
+// ==================== KO-FI FLOATING WIDGET (SITE-WIDE) ====================
+const KOFI_URL = 'https://ko-fi.com/diniatk';
+
+function initKofiWidget({ autoPopupOnce = false, autoPopupDelayMs = 6000 } = {}) {
+  // Hide on Admin Studio (or any page with <body data-hide-kofi="true">)
+  const isAdminPage = /(?:^|\/)admin\.html$/i.test(window.location.pathname);
+  if (isAdminPage || document.body?.dataset?.hideKofi === 'true') return;
+
+  // Keep any inline buttons/cards marked with data-kofi-link in sync
+  document.querySelectorAll('[data-kofi-link]').forEach((el) => {
+    el.setAttribute('href', KOFI_URL);
+    el.setAttribute('target', '_blank');
+    el.setAttribute('rel', 'noopener noreferrer');
+  });
+
+  if (document.getElementById('kofiWidgetRoot')) return;
+
+  // Shift #toastContainer up so notifications don't overlap the bottom-right Ko-fi button
+  const toastContainer = document.getElementById('toastContainer');
+  if (toastContainer) {
+    toastContainer.classList.remove('bottom-5');
+    toastContainer.style.bottom = '5.25rem';
+  }
+
+  // Gentle pop-in keyframe animation
+  if (!document.getElementById('kofiWidgetStyles')) {
+    const style = document.createElement('style');
+    style.id = 'kofiWidgetStyles';
+    style.textContent = `
+      @keyframes kofiPopIn {
+        0% { opacity: 0; transform: translateY(14px) scale(0.9); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .kofi-pop-in { animation: kofiPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    `;
+    document.head.appendChild(style);
+  }
+
+  const cupSvg = `
+    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 7h12v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V7Z" />
+      <path d="M16 9h2a3 3 0 0 1 0 6h-2" />
+      <path d="M10 14.5s-2.5-1.5-2.5-3.2a1.4 1.4 0 0 1 2.5-.9 1.4 1.4 0 0 1 2.5.9c0 1.7-2.5 3.2-2.5 3.2Z" fill="currentColor" stroke="none" />
+    </svg>
+  `;
+
+  const root = document.createElement('div');
+  root.id = 'kofiWidgetRoot';
+  root.innerHTML = `
+    <!-- Expandable Pop-Up Card -->
+    <div
+      id="kofiPopupCard"
+      role="dialog"
+      aria-label="Support Lazy Mochi on Ko-fi"
+      aria-hidden="true"
+      class="fixed bottom-20 right-5 z-40 w-[calc(100vw-2.5rem)] max-w-[300px] rounded-3xl overflow-hidden bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] shadow-2xl origin-bottom-right transition-all duration-200 invisible opacity-0 scale-95 translate-y-2 pointer-events-none"
+    >
+      <div class="bg-[#FCECE3] dark:bg-[#261F25] border-b border-[#F5DACE] dark:border-[#3A2D36] px-5 py-3.5 flex items-center justify-between gap-2">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#E57A63]">Support Lazy Mochi</span>
+        <button
+          id="kofiCloseBtn"
+          type="button"
+          aria-label="Close support popup"
+          class="w-7 h-7 rounded-full bg-white/80 dark:bg-[#1E1B22] border border-[#F5DACE] dark:border-[#3A2D36] text-[#7B6F67] hover:text-[#E57A63] flex items-center justify-center text-xs font-bold transition-colors"
+        >✕</button>
+      </div>
+      <div class="p-5 space-y-3.5">
+        <div class="space-y-1">
+          <div class="font-display text-2xl font-bold text-[#2A2320] dark:text-white leading-tight">Enjoying the stories?</div>
+          <p class="text-xs text-[#6E625B] dark:text-[#B5ADA6] leading-relaxed">
+            Chapters stay free for everyone. If you'd like to keep the cozy shelf running (and fuel late-night translating), a small tip on Ko-fi means a lot!
+          </p>
+        </div>
+        <a
+          href="${KOFI_URL}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-[#E57A63] hover:bg-[#D6674F] text-white text-xs font-bold transition-colors shadow-sm"
+        >
+          ${cupSvg}
+          <span>Buy Me a Coffee on Ko-fi</span>
+        </a>
+        <div class="text-[10.5px] text-center text-[#8C7F77] dark:text-[#A39A93]">
+          ko-fi.com/diniatk • 100% optional
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-Right Floating Button -->
+    <button
+      id="kofiToggleBtn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="kofiPopupCard"
+      aria-label="Support Lazy Mochi on Ko-fi"
+      class="kofi-pop-in fixed bottom-5 right-5 z-40 h-12 w-12 sm:w-auto sm:px-4 rounded-full bg-[#E57A63] hover:bg-[#D6674F] text-white text-xs font-bold shadow-lg border border-white/20 inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+    >
+      ${cupSvg}
+      <span class="hidden sm:inline">Support</span>
+    </button>
+  `;
+
+  document.body.appendChild(root);
+
+  const card = document.getElementById('kofiPopupCard');
+  const toggleBtn = document.getElementById('kofiToggleBtn');
+  const closeBtn = document.getElementById('kofiCloseBtn');
+  let isOpen = false;
+
+  const setOpen = (open) => {
+    isOpen = open;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    card.setAttribute('aria-hidden', String(!open));
+    card.classList.toggle('invisible', !open);
+    card.classList.toggle('opacity-0', !open);
+    card.classList.toggle('scale-95', !open);
+    card.classList.toggle('translate-y-2', !open);
+    card.classList.toggle('pointer-events-none', !open);
+    card.classList.toggle('visible', open);
+    card.classList.toggle('opacity-100', open);
+    card.classList.toggle('scale-100', open);
+    card.classList.toggle('translate-y-0', open);
+    card.classList.toggle('pointer-events-auto', open);
+  };
+
+  toggleBtn.addEventListener('click', () => setOpen(!isOpen));
+  closeBtn.addEventListener('click', () => setOpen(false));
+  document.addEventListener('click', (e) => {
+    if (isOpen && !root.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) setOpen(false);
+  });
+
+  // Optional: gently pop open the card once per browser session
+  if (autoPopupOnce && !sessionStorage.getItem('lazy_mochi_kofi_shown')) {
+    setTimeout(() => {
+      if (!isOpen) {
+        setOpen(true);
+        sessionStorage.setItem('lazy_mochi_kofi_shown', '1');
+      }
+    }, autoPopupDelayMs);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => initKofiWidget());
+} else {
+  initKofiWidget();
+}
