@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Lazy Mochi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '.dark'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            display: ['Cormorant Garamond', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+    if (localStorage.getItem('lazy_mochi_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .toast-enter { animation: slideUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-[#FDF9F3] text-[#3A302C] dark:bg-[#161418] dark:text-[#EAE4DE] transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-[#FDF9F3]/95 dark:bg-[#161418]/95 backdrop-blur-md border-b border-[#EFE4D8] dark:border-[#2A2630]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-10 h-8 flex items-center justify-center">
+          <svg viewBox="0 0 120 92" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lazy Mochi Black Cat Icon">
+            <path d="M46 58C46 40 65 30 85 33C103 36 112 50 110 66C108 77 97 82 81 82H48C38 82 32 76 34 67C35 61 40 58 46 58Z" fill="#323034" stroke="#1E1C20" stroke-width="3" stroke-linecap="round"/>
+            <path d="M68 37C81 36 94 41 101 50" stroke="#574B46" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+            <path d="M106 64C112 69 110 81 97 82C86 83 80 77 82 71C84 66 91 66 93 70" fill="#323034" stroke="#1E1C20" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="75" cy="78" rx="7" ry="4.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.5"/>
+            <path d="M21 52C19 37 29 27 45 27C61 27 72 37 70 52C68 65 57 71 45 71C33 71 23 65 21 52Z" fill="#363338" stroke="#1E1C20" stroke-width="3"/>
+            <path d="M23 36L19 19C18.5 17 20.5 15.5 22.5 16.5L36 25" fill="#363338" stroke="#1E1C20" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M24 33L22 22L32 27" fill="#F29B9B"/>
+            <path d="M53 25L65 14C66.8 12.5 69.5 13.8 69 16.2L66 35" fill="#363338" stroke="#1E1C20" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M56 26L65 18L64 31" fill="#F29B9B"/>
+            <path d="M31 67C39 72 53 72 62 66" stroke="#D94E4E" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="46.5" cy="73.5" r="4.5" fill="#F5B841" stroke="#1E1C20" stroke-width="2"/>
+            <line x1="43" y1="73.5" x2="50" y2="73.5" stroke="#1E1C20" stroke-width="1.5"/>
+            <ellipse cx="32" cy="75" rx="9" ry="5.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.6"/>
+            <ellipse cx="57" cy="76" rx="9.5" ry="5.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.6"/>
+            <path d="M29 48C32 52 37 52 40 48" stroke="#181619" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M51 48C54 52 59 52 62 48" stroke="#181619" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="29" cy="54" rx="4.2" ry="2.4" fill="#E87A7A" opacity="0.55"/>
+            <ellipse cx="62" cy="54" rx="4.2" ry="2.4" fill="#E87A7A" opacity="0.55"/>
+            <ellipse cx="45.5" cy="53.5" rx="2.5" ry="1.8" fill="#F4979C"/>
+            <path d="M41.5 56.5C43 58.5 45 58.5 45.5 56.5C46 58.5 48 58.5 49.5 56.5" stroke="#181619" stroke-width="2" stroke-linecap="round"/>
+            <line x1="14" y1="50" x2="23" y2="51" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="13" y1="55" x2="22" y2="55" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="68" y1="51" x2="77" y2="50" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="69" y1="55" x2="78" y2="55" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display text-2xl font-bold tracking-tight text-[#2A2320] dark:text-white group-hover:text-[#E57A63] transition-colors">Lazy Mochi</div>
+          <div class="text-[10.5px] font-medium text-[#E57A63]">Cozy Webnovel Translations</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-xs font-semibold text-[#6E625B] dark:text-[#B5ADA6]">
+        <a href="index.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Home</a>
+        <a href="updates.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Latest Updates</a>
+        <a href="genres.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Genres</a>
+        <a href="rankings.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Rankings</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="md:hidden px-3 py-1.5 rounded-full bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] text-xs font-semibold hover:border-[#E57A63] transition-colors">
+          ← Home
+        </a>
+        <button onclick="toggleTheme()" aria-label="Toggle theme" class="w-11 h-6 rounded-full bg-[#EFE6DC] dark:bg-[#2D2834] border border-[#E2D6C9] dark:border-[#3F3947] p-0.5 flex items-center transition-colors relative shrink-0">
+          <span class="w-5 h-5 rounded-full bg-white dark:bg-[#161418] shadow-xs flex items-center justify-center text-[11px] transform transition-transform duration-300 dark:translate-x-5">
+            <span id="themeIcon">☀️</span>
+          </span>
+        </button>
+        <button id="loginBtn" onclick="openLoginModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] text-xs font-semibold text-[#3A302C] dark:text-[#EAE4DE] transition-colors shrink-0">
+          <svg class="w-4 h-4 text-[#6E625B] dark:text-[#B5ADA6]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" /><path stroke-linecap="round" d="M5 20a7 7 0 0 1 14 0" />
+          </svg>
+          <span id="loginLabel">Log In</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN PRIVACY POLICY CONTENT ==================== -->
+  <main class="flex-1 max-w-[920px] w-full mx-auto px-4 sm:px-6 py-10 space-y-6">
+
+    <!-- Hero Banner -->
+    <section class="rounded-3xl bg-[#FCECE3] dark:bg-[#231E24] border border-[#F5DACE] dark:border-[#342B35] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-2 max-w-xl">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-white/80 dark:bg-[#1E1B22] text-[#E57A63] border border-[#F5DACE] dark:border-[#3D313C]">
+          🔒 Privacy &amp; Data
+        </span>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#2A2320] dark:text-white leading-tight">
+          Privacy Policy
+        </h1>
+        <p class="text-xs sm:text-sm text-[#6E625B] dark:text-[#A89F98] leading-relaxed">
+          A plain-language overview of what information <span id="privacySiteHost" class="font-semibold text-[#3A302C] dark:text-[#EAE4DE]">Lazy Mochi</span> collects, why we need it, and how you stay in control.
+        </p>
+      </div>
+      <div class="text-[11px] text-[#7B6F67] dark:text-[#A39A93] bg-white/75 dark:bg-[#1E1B22]/90 border border-[#EFE4D8] dark:border-[#322C38] rounded-2xl px-4 py-3 shrink-0 space-y-0.5">
+        <div class="font-bold text-[#2A2320] dark:text-white">Last Updated</div>
+        <div>December 17, 2026</div>
+      </div>
+    </section>
+
+    <!-- At-a-Glance Highlights -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+      <div class="rounded-2xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] p-4 space-y-1 shadow-xs">
+        <div class="text-sm">🚫</div>
+        <div class="text-xs font-extrabold text-[#2A2320] dark:text-white">No Data Selling</div>
+        <p class="text-[11.5px] text-[#6E625B] dark:text-[#A89F98] leading-relaxed">We never sell, rent, or trade your personal information to advertisers or brokers.</p>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] p-4 space-y-1 shadow-xs">
+        <div class="text-sm">📚</div>
+        <div class="text-xs font-extrabold text-[#2A2320] dark:text-white">Only What's Needed</div>
+        <p class="text-[11.5px] text-[#6E625B] dark:text-[#A89F98] leading-relaxed">Data is kept minimal—just enough for accounts, Bookshelf sync, comments, and theme settings.</p>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] p-4 space-y-1 shadow-xs">
+        <div class="text-sm">⚙️</div>
+        <div class="text-xs font-extrabold text-[#2A2320] dark:text-white">You Stay in Control</div>
+        <p class="text-[11.5px] text-[#6E625B] dark:text-[#A89F98] leading-relaxed">Browse as a guest, clear local storage anytime, or email us to remove your account data.</p>
+      </div>
+    </section>
+
+    <!-- Main Policy Card -->
+    <article class="rounded-3xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] p-6 sm:p-8 shadow-xs space-y-7 text-sm leading-relaxed text-[#4F443E] dark:text-[#CFC8C2]">
+
+      <!-- Quick Jump Links -->
+      <nav aria-label="Privacy policy sections" class="rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] p-4 space-y-2">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#E57A63]">On This Page</div>
+        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+          <a href="#info-collected" class="px-3 py-1 rounded-full bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] hover:border-[#E57A63] hover:text-[#E57A63] transition-colors">1. Info We Collect</a>
+          <a href="#local-storage" class="px-3 py-1 rounded-full bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] hover:border-[#E57A63] hover:text-[#E57A63] transition-colors">2. Browser Storage</a>
+          <a href="#how-we-use" class="px-3 py-1 rounded-full bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] hover:border-[#E57A63] hover:text-[#E57A63] transition-colors">3. How We Use It</a>
+          <a href="#third-parties" class="px-3 py-1 rounded-full bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] hover:border-[#E57A63] hover:text-[#E57A63] transition-colors">4. Third-Party Services</a>
+          <a href="#notifications" class="px-3 py-1 rounded-full bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] hover:border-[#E57A63] hover:text-[#E57A63] transition-colors">5. Notifications</a>
+          <a href="#your-rights" class="px-3 py-1 rounded-full bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] hover:border-[#E57A63] hover:text-[#E57A63] transition-colors">6. Your Choices &amp; Rights</a>
+        </div>
+      </nav>
+
+      <!-- 1. Information We Collect -->
+      <section id="info-collected" class="scroll-mt-24 space-y-3">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#2A2320] dark:text-white">1. Information We Collect</h2>
+        <p>
+          You can read chapters on <strong>Lazy Mochi</strong> without creating an account. Depending on how you use the site, we may process the following limited information:
+        </p>
+        <ul class="space-y-2.5 text-xs sm:text-sm">
+          <li class="flex gap-3 p-3.5 rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B]">
+            <span class="text-[#E57A63] font-bold shrink-0">•</span>
+            <div>
+              <strong class="text-[#2A2320] dark:text-white">Reader Account Details:</strong> When you register or sign in with Email/Password, we store your email address, display name, and unique account ID through Firebase Authentication. Passwords are handled directly by Firebase and are never stored in plain text or visible to us. If you browse as a guest, Firebase may assign a temporary anonymous ID so site features continue working smoothly.
+            </div>
+          </li>
+          <li class="flex gap-3 p-3.5 rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B]">
+            <span class="text-[#E57A63] font-bold shrink-0">•</span>
+            <div>
+              <strong class="text-[#2A2320] dark:text-white">Bookshelf &amp; Community Activity:</strong> Bookmarked series, notification read states, star ratings, chapter comments, and basic chapter view counts are saved in Cloud Firestore so your shelf stays synced across devices and reader stats stay accurate.
+            </div>
+          </li>
+          <li class="flex gap-3 p-3.5 rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B]">
+            <span class="text-[#E57A63] font-bold shrink-0">•</span>
+            <div>
+              <strong class="text-[#2A2320] dark:text-white">Messages You Send Us:</strong> When you reach out via our <a href="contact.html" class="font-semibold text-[#E57A63] underline underline-offset-2 hover:text-[#D6674F]">Contact page</a> or email, we receive your name, email address, topic, optional series/chapter reference, and message content solely to respond to your inquiry.
+            </div>
+          </li>
+          <li class="flex gap-3 p-3.5 rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B]">
+            <span class="text-[#E57A63] font-bold shrink-0">•</span>
+            <div>
+              <strong class="text-[#2A2320] dark:text-white">Basic Technical Logs:</strong> Like most websites, our hosting provider and connected services may automatically log standard request metadata (such as IP address, browser type, device type, and page timestamps) for security, performance, and aggregated usage statistics.
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <hr class="border-[#EFE4D8] dark:border-[#2E2934]" />
+
+      <!-- 2. Browser Storage & Cookies -->
+      <section id="local-storage" class="scroll-mt-24 space-y-3.5">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#2A2320] dark:text-white">2. Browser Storage &amp; Cookies</h2>
+        <p>
+          Lazy Mochi relies primarily on your browser's built-in <strong>local storage</strong> (rather than third-party advertising trackers) to keep reading comfortable and consistent across pages. Below are the main items saved on your device:
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-[#EFE4D8] dark:border-[#342F3B]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#FDF9F3] dark:bg-[#26222B] border-b border-[#EFE4D8] dark:border-[#342F3B] text-[#2A2320] dark:text-white">
+                <th class="px-4 py-3 font-extrabold">Storage Item</th>
+                <th class="px-4 py-3 font-extrabold">Purpose</th>
+                <th class="px-4 py-3 font-extrabold whitespace-nowrap">Where Stored</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#EFE4D8] dark:divide-[#2E2934]">
+              <tr>
+                <td class="px-4 py-3 font-mono text-[11px] text-[#E57A63] whitespace-nowrap">lazy_mochi_theme</td>
+                <td class="px-4 py-3 text-[#5A4F49] dark:text-[#C5BDB6]">Remembers your Light or Dark mode preference across every page.</td>
+                <td class="px-4 py-3 text-[#7B6F67] dark:text-[#A39A93] whitespace-nowrap">Local Storage</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-mono text-[11px] text-[#E57A63] whitespace-nowrap">lazy_mochi_auth_cache</td>
+                <td class="px-4 py-3 text-[#5A4F49] dark:text-[#C5BDB6]">Stores display name, email, and role UI flag locally so the header stays steady during page navigation.</td>
+                <td class="px-4 py-3 text-[#7B6F67] dark:text-[#A39A93] whitespace-nowrap">Local Storage</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-mono text-[11px] text-[#E57A63] whitespace-nowrap">lazy_mochi_release_feed &amp; genres</td>
+                <td class="px-4 py-3 text-[#5A4F49] dark:text-[#C5BDB6]">Caches recent chapter notifications and active genre filters for faster loading and offline fallback.</td>
+                <td class="px-4 py-3 text-[#7B6F67] dark:text-[#A39A93] whitespace-nowrap">Local Storage</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-mono text-[11px] text-[#E57A63] whitespace-nowrap">Firebase Auth Session</td>
+                <td class="px-4 py-3 text-[#5A4F49] dark:text-[#C5BDB6]">Keeps you signed in securely when refreshing or moving between chapters.</td>
+                <td class="px-4 py-3 text-[#7B6F67] dark:text-[#A39A93] whitespace-nowrap">Browser Storage</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="text-xs text-[#6E625B] dark:text-[#A89F98]">
+          You can clear these items anytime through your browser's site data settings. Doing so will reset your theme preference, clear guest bookmarks, and sign you out of your reader account.
+        </p>
+      </section>
+
+      <hr class="border-[#EFE4D8] dark:border-[#2E2934]" />
+
+      <!-- 3. How We Use Your Information -->
+      <section id="how-we-use" class="scroll-mt-24 space-y-3">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#2A2320] dark:text-white">3. How We Use Your Information</h2>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-[#5A4F49] dark:text-[#C5BDB6]">
+          <li>Operate core site features including account login, Bookshelf synchronization, ratings, comments, and chapter update alerts.</li>
+          <li>Preserve your preferred Light/Dark reading mode and faster cached navigation.</li>
+          <li>Answer reader messages, typo reports, novel suggestions, technical issues, and DMCA requests.</li>
+          <li>Protect the catalog, reader community, and database from spam, abuse, or unauthorized edits.</li>
+          <li>Understand general site popularity (such as view counts and rankings) to prioritize updates.</li>
+        </ul>
+      </section>
+
+      <hr class="border-[#EFE4D8] dark:border-[#2E2934]" />
+
+      <!-- 4. Third-Party Services -->
+      <section id="third-parties" class="scroll-mt-24 space-y-3">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#2A2320] dark:text-white">4. Third-Party Services We Use</h2>
+        <p>
+          To run smoothly as a fast, lightweight reading site, Lazy Mochi connects to a small set of trusted infrastructure services. Each provider processes data under its own privacy terms:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+          <div class="rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] p-4 space-y-1">
+            <div class="font-extrabold text-[#2A2320] dark:text-white">Google Firebase</div>
+            <p class="text-[#6E625B] dark:text-[#A89F98] leading-relaxed">Powers Authentication, Cloud Firestore database syncing (Bookshelf, comments, ratings, release feed), and optional site analytics.</p>
+          </div>
+          <div class="rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] p-4 space-y-1">
+            <div class="font-extrabold text-[#2A2320] dark:text-white">Google Fonts &amp; Tailwind CDN</div>
+            <p class="text-[#6E625B] dark:text-[#A89F98] leading-relaxed">Delivers typography (<em>Cormorant Garamond</em> &amp; <em>Poppins</em>) and layout styling directly to your browser as pages load.</p>
+          </div>
+          <div class="rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] p-4 space-y-1">
+            <div class="font-extrabold text-[#2A2320] dark:text-white">Static Web Hosting</div>
+            <p class="text-[#6E625B] dark:text-[#A89F98] leading-relaxed">Serves Lazy Mochi pages over encrypted HTTPS and may keep brief standard access logs for reliability and DDoS protection.</p>
+          </div>
+          <div class="rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] p-4 space-y-1">
+            <div class="font-extrabold text-[#2A2320] dark:text-white">Email / Contact Handling</div>
+            <p class="text-[#6E625B] dark:text-[#A89F98] leading-relaxed">Inquiries sent through your mail app—or an optional form-delivery provider when enabled on our Contact page—are used only to reply to you.</p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="border-[#EFE4D8] dark:border-[#2E2934]" />
+
+      <!-- 5. Optional Browser Notifications & Public Comments -->
+      <section id="notifications" class="scroll-mt-24 space-y-4">
+        <div class="space-y-2">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#2A2320] dark:text-white">5. Browser Notifications &amp; Public Comments</h2>
+          <p>
+            <strong>Desktop / Browser Alerts (Optional):</strong> Clicking to enable browser alerts inside the header notification bell triggers your browser's permission prompt. These alerts are only used to notify you when new chapters drop while Lazy Mochi is open. You can revoke permission at any time from your browser's site settings.
+          </p>
+          <p>
+            <strong>Public Comments &amp; Display Names:</strong> Comments you post beneath chapters and your chosen display name are visible to all readers visiting that page. Please avoid sharing sensitive personal information (such as phone numbers, home addresses, or passwords) inside public comment sections.
+          </p>
+        </div>
+      </section>
+
+      <hr class="border-[#EFE4D8] dark:border-[#2E2934]" />
+
+      <!-- 6. Security, Retention, Your Rights & Children -->
+      <section id="your-rights" class="scroll-mt-24 space-y-4">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#2A2320] dark:text-white">6. Security, Retention &amp; Your Rights</h2>
+
+        <div class="space-y-3 text-xs sm:text-sm text-[#5A4F49] dark:text-[#C5BDB6]">
+          <p>
+            <strong class="text-[#2A2320] dark:text-white">Security &amp; Retention:</strong> Personal Bookshelf data is restricted to your authenticated user ID via Firestore security rules, and traffic is served over HTTPS. We keep account and Bookshelf data while your account remains active. While we take reasonable steps to protect your data, no website or internet transmission can be guaranteed 100% immune to risk.
+          </p>
+          <p>
+            <strong class="text-[#2A2320] dark:text-white">Your Privacy Choices:</strong> You can sign out at any time, clear browser local storage to wipe device preferences, or email us to request access to, correction of, or deletion of your reader account data and posted comments.
+          </p>
+          <p>
+            <strong class="text-[#2A2320] dark:text-white">Children's Privacy:</strong> Lazy Mochi is intended for general audiences and is not directed at children under 13 (or the applicable minimum age in your region). We do not knowingly collect personal data from young children. If you believe a child has submitted personal details to us, please contact us so we can promptly remove them.
+          </p>
+          <p>
+            <strong class="text-[#2A2320] dark:text-white">Policy Updates:</strong> We may update this Privacy Policy from time to time as Lazy Mochi adds new features. Any revisions will be posted on this page with an updated <em>Last Updated</em> date at the top.
+          </p>
+        </div>
+      </section>
+
+      <hr class="border-[#EFE4D8] dark:border-[#2E2934]" />
+
+      <!-- Contact & Related Policies -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-[#FCECE3]/70 dark:bg-[#261F25] border border-[#F5DACE] dark:border-[#3A2D36] p-5 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#E57A63]">Privacy Requests</div>
+          <div class="text-sm font-bold text-[#2A2320] dark:text-white">Questions or Data Removal?</div>
+          <p class="text-xs text-[#6E625B] dark:text-[#B5ADA6] leading-relaxed">
+            Reach out anytime to ask about your data or request removal of your account or public comments. We aim to respond within <strong>1–3 business days</strong>.
+          </p>
+          <div class="flex items-center gap-2 bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#342F3B] rounded-xl px-3.5 py-2.5">
+            <span id="privacyEmailText" class="text-xs sm:text-sm font-bold text-[#2A2320] dark:text-white truncate flex-1">lazymochitl@gmail.com</span>
+            <button type="button" onclick="copyPrivacyEmail()" class="px-2.5 py-1 rounded-lg bg-[#FDF9F3] dark:bg-[#2B2630] border border-[#EFE4D8] dark:border-[#3F3846] hover:border-[#E57A63] text-[11px] font-semibold text-[#E57A63] transition-colors shrink-0">
+              Copy
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a
+              href="mailto:lazymochitl@gmail.com?subject=Privacy%20Inquiry%20-%20Lazy%20Mochi"
+              class="flex-1 inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-[#E57A63] hover:bg-[#D6674F] text-white text-xs font-bold transition-colors shadow-xs"
+            >
+              ✉️ Email Us
+            </a>
+            <a
+              href="contact.html"
+              class="inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#342F3B] hover:border-[#E57A63] text-xs font-semibold text-[#3A302C] dark:text-[#EAE4DE] transition-colors"
+            >
+              Contact Form
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] p-5 flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#6E625B] dark:text-[#B5ADA6]">Related Pages</div>
+            <div class="space-y-2 text-xs">
+              <a href="terms.html" class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] hover:border-[#E57A63] transition-colors group">
+                <div>
+                  <div class="font-bold text-[#2A2320] dark:text-white group-hover:text-[#E57A63] transition-colors">Terms of Use</div>
+                  <div class="text-[11px] text-[#8C7F77] dark:text-[#A39A93]">Guidelines for using Lazy Mochi</div>
+                </div>
+                <span class="text-[#E57A63] font-bold">→</span>
+              </a>
+              <a href="dmca.html" class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] hover:border-[#E57A63] transition-colors group">
+                <div>
+                  <div class="font-bold text-[#2A2320] dark:text-white group-hover:text-[#E57A63] transition-colors">DMCA Policy</div>
+                  <div class="text-[11px] text-[#8C7F77] dark:text-[#A39A93]">Copyright respect &amp; takedown procedure</div>
+                </div>
+                <span class="text-[#E57A63] font-bold">→</span>
+              </a>
+              <a href="about.html" class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] hover:border-[#E57A63] transition-colors group">
+                <div>
+                  <div class="font-bold text-[#2A2320] dark:text-white group-hover:text-[#E57A63] transition-colors">About Us</div>
+                  <div class="text-[11px] text-[#8C7F77] dark:text-[#A39A93]">Our story &amp; translation principles</div>
+                </div>
+                <span class="text-[#E57A63] font-bold">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-[#EFE4D8] dark:border-[#2A2630] bg-[#FDF9F3] dark:bg-[#161418] mt-8">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#7B6F67] dark:text-[#A39A93]">
+      <div class="flex items-center gap-2 font-semibold text-[#3A302C] dark:text-[#EAE4DE]">
+        <span class="font-display text-lg font-bold">Lazy Mochi</span>
+        <span class="text-[#C8BCB3] dark:text-[#3A3442]">•</span>
+        <span class="font-normal text-[#7B6F67] dark:text-[#A39A93]">© 2026 Lazy Mochi</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 font-medium">
+        <a href="about.html" class="hover:text-[#E57A63] transition-colors">About Us</a>
+        <a href="contact.html" class="hover:text-[#E57A63] transition-colors">Contact</a>
+        <a href="dmca.html" class="hover:text-[#E57A63] transition-colors">DMCA</a>
+        <a href="privacy.html" class="text-[#E57A63] font-bold">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-[#E57A63] transition-colors">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ACCOUNT / AUTH MODAL ==================== -->
+  <div id="utilityModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeUtilityModal()">
+    <div class="bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeUtilityModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#FDF9F3] dark:bg-[#2A2630] text-[#7B6F67] hover:text-[#E57A63] flex items-center justify-center font-bold">✕</button>
+      <div id="utilityModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    if (!window.toggleTheme) {
+      window.toggleTheme = function () {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('lazy_mochi_theme', isDark ? 'dark' : 'light');
+        const icon = document.getElementById('themeIcon');
+        if (icon) icon.textContent = isDark ? '🌙' : '☀️';
+      };
+    }
+
+    function fallbackToast(msg) {
+      if (typeof window.showToast === 'function') {
+        window.showToast(msg);
+        return;
+      }
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'toast-enter pointer-events-auto px-4 py-2.5 rounded-2xl bg-[#2A2320] dark:bg-[#322C38] text-white text-xs font-semibold shadow-lg border border-white/10';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    window.copyPrivacyEmail = async function () {
+      const email = (document.getElementById('privacyEmailText') || {}).textContent?.trim() || 'lazymochitl@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        fallbackToast(`Copied ${email}`);
+      } catch (e) {
+        fallbackToast(`Email: ${email}`);
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const icon = document.getElementById('themeIcon');
+      if (icon && document.documentElement.classList.contains('dark')) icon.textContent = '🌙';
+
+      // Display live hostname when deployed (skip localhost / private IPs)
+      const host = window.location.hostname;
+      if (host && host !== 'localhost' && host !== '127.0.0.1' && !host.startsWith('192.168.')) {
+        const hostEl = document.getElementById('privacySiteHost');
+        if (hostEl) hostEl.textContent = host;
+      }
+    });
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

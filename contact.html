@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Lazy Mochi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '.dark'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            display: ['Cormorant Garamond', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+    if (localStorage.getItem('lazy_mochi_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .toast-enter { animation: slideUp 0.25s ease-out forwards; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-chevron { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="bg-[#FDF9F3] text-[#3A302C] dark:bg-[#161418] dark:text-[#EAE4DE] transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-[#FDF9F3]/95 dark:bg-[#161418]/95 backdrop-blur-md border-b border-[#EFE4D8] dark:border-[#2A2630]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-10 h-8 flex items-center justify-center">
+          <svg viewBox="0 0 120 92" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lazy Mochi Black Cat Icon">
+            <path d="M46 58C46 40 65 30 85 33C103 36 112 50 110 66C108 77 97 82 81 82H48C38 82 32 76 34 67C35 61 40 58 46 58Z" fill="#323034" stroke="#1E1C20" stroke-width="3" stroke-linecap="round"/>
+            <path d="M68 37C81 36 94 41 101 50" stroke="#574B46" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+            <path d="M106 64C112 69 110 81 97 82C86 83 80 77 82 71C84 66 91 66 93 70" fill="#323034" stroke="#1E1C20" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="75" cy="78" rx="7" ry="4.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.5"/>
+            <path d="M21 52C19 37 29 27 45 27C61 27 72 37 70 52C68 65 57 71 45 71C33 71 23 65 21 52Z" fill="#363338" stroke="#1E1C20" stroke-width="3"/>
+            <path d="M23 36L19 19C18.5 17 20.5 15.5 22.5 16.5L36 25" fill="#363338" stroke="#1E1C20" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M24 33L22 22L32 27" fill="#F29B9B"/>
+            <path d="M53 25L65 14C66.8 12.5 69.5 13.8 69 16.2L66 35" fill="#363338" stroke="#1E1C20" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M56 26L65 18L64 31" fill="#F29B9B"/>
+            <path d="M31 67C39 72 53 72 62 66" stroke="#D94E4E" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="46.5" cy="73.5" r="4.5" fill="#F5B841" stroke="#1E1C20" stroke-width="2"/>
+            <line x1="43" y1="73.5" x2="50" y2="73.5" stroke="#1E1C20" stroke-width="1.5"/>
+            <ellipse cx="32" cy="75" rx="9" ry="5.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.6"/>
+            <ellipse cx="57" cy="76" rx="9.5" ry="5.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.6"/>
+            <path d="M29 48C32 52 37 52 40 48" stroke="#181619" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M51 48C54 52 59 52 62 48" stroke="#181619" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="29" cy="54" rx="4.2" ry="2.4" fill="#E87A7A" opacity="0.55"/>
+            <ellipse cx="62" cy="54" rx="4.2" ry="2.4" fill="#E87A7A" opacity="0.55"/>
+            <ellipse cx="45.5" cy="53.5" rx="2.5" ry="1.8" fill="#F4979C"/>
+            <path d="M41.5 56.5C43 58.5 45 58.5 45.5 56.5C46 58.5 48 58.5 49.5 56.5" stroke="#181619" stroke-width="2" stroke-linecap="round"/>
+            <line x1="14" y1="50" x2="23" y2="51" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="13" y1="55" x2="22" y2="55" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="68" y1="51" x2="77" y2="50" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="69" y1="55" x2="78" y2="55" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display text-2xl font-bold tracking-tight text-[#2A2320] dark:text-white group-hover:text-[#E57A63] transition-colors">Lazy Mochi</div>
+          <div class="text-[10.5px] font-medium text-[#E57A63]">Cozy Webnovel Translations</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-xs font-semibold text-[#6E625B] dark:text-[#B5ADA6]">
+        <a href="index.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Home</a>
+        <a href="updates.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Latest Updates</a>
+        <a href="genres.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Genres</a>
+        <a href="rankings.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Rankings</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="md:hidden px-3 py-1.5 rounded-full bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] text-xs font-semibold hover:border-[#E57A63] transition-colors">
+          ← Home
+        </a>
+        <button onclick="toggleTheme()" aria-label="Toggle theme" class="w-11 h-6 rounded-full bg-[#EFE6DC] dark:bg-[#2D2834] border border-[#E2D6C9] dark:border-[#3F3947] p-0.5 flex items-center transition-colors relative shrink-0">
+          <span class="w-5 h-5 rounded-full bg-white dark:bg-[#161418] shadow-xs flex items-center justify-center text-[11px] transform transition-transform duration-300 dark:translate-x-5">
+            <span id="themeIcon">☀️</span>
+          </span>
+        </button>
+        <button id="loginBtn" onclick="openLoginModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] text-xs font-semibold text-[#3A302C] dark:text-[#EAE4DE] transition-colors shrink-0">
+          <svg class="w-4 h-4 text-[#6E625B] dark:text-[#B5ADA6]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" /><path stroke-linecap="round" d="M5 20a7 7 0 0 1 14 0" />
+          </svg>
+          <span id="loginLabel">Log In</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTACT CONTENT ==================== -->
+  <main class="flex-1 max-w-[1040px] w-full mx-auto px-4 sm:px-6 py-10 space-y-6">
+
+    <!-- Hero Banner -->
+    <section class="rounded-3xl bg-[#FCECE3] dark:bg-[#231E24] border border-[#F5DACE] dark:border-[#342B35] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-2 max-w-xl">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-white/80 dark:bg-[#1E1B22] text-[#E57A63] border border-[#F5DACE] dark:border-[#3D313C]">
+          ✉️ Get in Touch
+        </span>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#2A2320] dark:text-white leading-tight">
+          Contact Lazy Mochi
+        </h1>
+        <p class="text-xs sm:text-sm text-[#6E625B] dark:text-[#A89F98] leading-relaxed">
+          Spotted a typo, want to suggest a novel, ran into a site bug, or simply want to say hi? Send a note to <span id="contactSiteHost" class="font-semibold text-[#3A302C] dark:text-[#EAE4DE]">Lazy Mochi</span> below.
+        </p>
+      </div>
+      <div class="text-[11px] text-[#7B6F67] dark:text-[#A39A93] bg-white/75 dark:bg-[#1E1B22]/90 border border-[#EFE4D8] dark:border-[#322C38] rounded-2xl px-4 py-3 shrink-0 space-y-0.5">
+        <div class="font-bold text-[#2A2320] dark:text-white">Typical Reply Time</div>
+        <div>1–3 business days</div>
+      </div>
+    </section>
+
+    <!-- Two-Column Workspace: Message Form + Direct Contact & FAQ -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT (7/12): CONTACT MESSAGE FORM -->
+      <section class="lg:col-span-7 rounded-3xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] p-6 sm:p-7 shadow-xs space-y-5">
+        <div class="space-y-1">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#2A2320] dark:text-white">Send Us a Message</h2>
+          <p class="text-xs text-[#7B6F67] dark:text-[#A39A93]">
+            Fill out the form below and we will get back to you as soon as possible.
+          </p>
+        </div>
+
+        <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4 text-xs">
+          <!-- Honeypot field for Formspree spam protection -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="contactName" class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1.5">Your Name *</label>
+              <input
+                id="contactName"
+                name="name"
+                type="text"
+                required
+                placeholder="e.g. Mei Lin"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]"
+              />
+            </div>
+            <div>
+              <label for="contactEmail" class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1.5">Email Address *</label>
+              <input
+                id="contactEmail"
+                name="email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="contactTopic" class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1.5">Topic *</label>
+              <select
+                id="contactTopic"
+                name="topic"
+                onchange="handleTopicChange(this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]"
+              >
+                <option value="General Question">General Question</option>
+                <option value="Typo / Translation Note">Report a Typo or Translation Issue</option>
+                <option value="Novel Suggestion">Suggest a Webnovel</option>
+                <option value="Site Bug / Feedback">Site Bug or Feature Feedback</option>
+                <option value="Collaboration">Collaboration / Partnership</option>
+                <option value="Copyright / DMCA">Copyright / DMCA Inquiry</option>
+              </select>
+            </div>
+            <div>
+              <label for="contactRef" class="block font-semibold text-[#5A4F49] dark:text-[#C5BDB6] mb-1.5">Series or Chapter (Optional)</label>
+              <input
+                id="contactRef"
+                name="reference"
+                type="text"
+                placeholder="e.g. Series title, Ch. 12"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63]"
+              />
+            </div>
+          </div>
+
+          <!-- Conditional DMCA Helper Callout -->
+          <div id="dmcaTopicNotice" class="hidden rounded-2xl bg-[#FCECE3]/80 dark:bg-[#2D2126] border border-[#F5DACE] dark:border-[#422F36] p-3.5 text-[11.5px] text-[#5A4F49] dark:text-[#D5C9C4] leading-relaxed">
+            Submitting a formal takedown notice? Please review our <a href="dmca.html" class="font-bold text-[#E57A63] underline underline-offset-2 hover:text-[#D6674F]">DMCA Policy</a> first to make sure all five required verification items and exact URLs are included.
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="contactMessage" class="font-semibold text-[#5A4F49] dark:text-[#C5BDB6]">Message *</label>
+              <span id="contactCharCount" class="text-[10.5px] text-[#8C7F77] dark:text-[#A39A93]">0 / 2000</span>
+            </div>
+            <textarea
+              id="contactMessage"
+              name="message"
+              rows="6"
+              maxlength="2000"
+              required
+              oninput="updateMessageCount()"
+              placeholder="Write your message here. If reporting a typo, feel free to paste the sentence or paragraph snippet so we can fix it quickly!"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] focus:outline-none focus:border-[#E57A63] leading-relaxed resize-y"
+            ></textarea>
+          </div>
+
+          <button
+            id="contactSubmitBtn"
+            type="submit"
+            class="w-full py-3 rounded-xl bg-[#E57A63] hover:bg-[#D6674F] text-white text-xs sm:text-sm font-bold transition-colors shadow-xs"
+          >
+            Send Message
+          </button>
+
+          <p id="contactModeHint" class="text-[11px] text-center text-[#8C7F77] dark:text-[#A39A93]">
+            Submitting opens a pre-filled draft in your email app to <span class="font-semibold">lazymochitl@gmail.com</span>.
+          </p>
+        </form>
+
+        <!-- Post-Submit Status / Copy Fallback Card -->
+        <div id="contactStatusBox" class="hidden rounded-2xl border p-4 space-y-2.5 text-xs"></div>
+      </section>
+
+      <!-- RIGHT (5/12): DIRECT EMAIL, QUICK LINKS & MINI FAQ -->
+      <aside class="lg:col-span-5 space-y-5">
+
+        <!-- Direct Email Card -->
+        <div class="rounded-3xl bg-[#FCECE3]/75 dark:bg-[#261F25] border border-[#F5DACE] dark:border-[#3A2D36] p-6 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#E57A63]">Direct Email</div>
+          <div class="text-sm font-bold text-[#2A2320] dark:text-white">Lazy Mochi Inbox</div>
+          <p class="text-xs text-[#6E625B] dark:text-[#B5ADA6] leading-relaxed">
+            Prefer emailing directly from your favorite mail app? You can reach us anytime at the address below.
+          </p>
+          <div class="flex items-center gap-2 bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#342F3B] rounded-xl px-3.5 py-2.5">
+            <span id="contactEmailText" class="text-xs sm:text-sm font-bold text-[#2A2320] dark:text-white truncate flex-1">lazymochitl@gmail.com</span>
+            <button type="button" onclick="copyContactEmail()" class="px-2.5 py-1 rounded-lg bg-[#FDF9F3] dark:bg-[#2B2630] border border-[#EFE4D8] dark:border-[#3F3846] hover:border-[#E57A63] text-[11px] font-semibold text-[#E57A63] transition-colors shrink-0">
+              Copy
+            </button>
+          </div>
+          <a
+            href="mailto:lazymochitl@gmail.com?subject=Hello%20Lazy%20Mochi!"
+            class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#342F3B] hover:border-[#E57A63] text-xs font-bold text-[#3A302C] dark:text-[#EAE4DE] transition-colors"
+          >
+            ✉️ Open in Email App
+          </a>
+        </div>
+
+        <!-- Quick Links Card -->
+        <div class="rounded-3xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] p-6 shadow-xs space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#6E625B] dark:text-[#B5ADA6]">Helpful Shortcuts</div>
+          <div class="space-y-2 text-xs">
+            <a href="dmca.html" class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] hover:border-[#E57A63] transition-colors group">
+              <div>
+                <div class="font-bold text-[#2A2320] dark:text-white group-hover:text-[#E57A63] transition-colors">DMCA Takedown Policy</div>
+                <div class="text-[11px] text-[#8C7F77] dark:text-[#A39A93]">Copyright claims &amp; required details</div>
+              </div>
+              <span class="text-[#E57A63] font-bold">→</span>
+            </a>
+            <a href="about.html" class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] hover:border-[#E57A63] transition-colors group">
+              <div>
+                <div class="font-bold text-[#2A2320] dark:text-white group-hover:text-[#E57A63] transition-colors">About Lazy Mochi</div>
+                <div class="text-[11px] text-[#8C7F77] dark:text-[#A39A93]">Our story &amp; translation philosophy</div>
+              </div>
+              <span class="text-[#E57A63] font-bold">→</span>
+            </a>
+            <a href="updates.html" class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] hover:border-[#E57A63] transition-colors group">
+              <div>
+                <div class="font-bold text-[#2A2320] dark:text-white group-hover:text-[#E57A63] transition-colors">Latest Chapter Updates</div>
+                <div class="text-[11px] text-[#8C7F77] dark:text-[#A39A93]">Check our newest releases</div>
+              </div>
+              <span class="text-[#E57A63] font-bold">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mini FAQ -->
+        <div class="rounded-3xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] p-6 shadow-xs space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#6E625B] dark:text-[#B5ADA6]">Quick FAQ</div>
+          <div class="divide-y divide-[#EFE4D8] dark:divide-[#2E2934] text-xs">
+            <details class="py-2.5 group" open>
+              <summary class="flex items-center justify-between gap-2 font-bold text-[#2A2320] dark:text-white cursor-pointer list-none">
+                <span>How do I report a typo?</span>
+                <span class="faq-chevron text-[#E57A63] transition-transform duration-200 text-[10px]">▼</span>
+              </summary>
+              <p class="mt-1.5 text-[11.5px] text-[#6E625B] dark:text-[#A89F98] leading-relaxed">
+                Pick <strong>Report a Typo or Translation Issue</strong> in the form, add the series and chapter number, and paste the short sentence so we can fix it cleanly.
+              </p>
+            </details>
+
+            <details class="py-2.5 group">
+              <summary class="flex items-center justify-between gap-2 font-bold text-[#2A2320] dark:text-white cursor-pointer list-none">
+                <span>Can I recommend a novel?</span>
+                <span class="faq-chevron text-[#E57A63] transition-transform duration-200 text-[10px]">▼</span>
+              </summary>
+              <p class="mt-1.5 text-[11.5px] text-[#6E625B] dark:text-[#A89F98] leading-relaxed">
+                Absolutely! Share the original or English title, genre, and why you think it fits Lazy Mochi's cozy shelf.
+              </p>
+            </details>
+
+            <details class="py-2.5 group">
+              <summary class="flex items-center justify-between gap-2 font-bold text-[#2A2320] dark:text-white cursor-pointer list-none">
+                <span>Why aren't my bookmarks syncing?</span>
+                <span class="faq-chevron text-[#E57A63] transition-transform duration-200 text-[10px]">▼</span>
+              </summary>
+              <p class="mt-1.5 text-[11.5px] text-[#6E625B] dark:text-[#A89F98] leading-relaxed">
+                Make sure you are signed in with the same email account via <strong>Log In</strong> in the header. Guest bookmarks stay only inside the current browser.
+              </p>
+            </details>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-[#EFE4D8] dark:border-[#2A2630] bg-[#FDF9F3] dark:bg-[#161418] mt-8">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#7B6F67] dark:text-[#A39A93]">
+      <div class="flex items-center gap-2 font-semibold text-[#3A302C] dark:text-[#EAE4DE]">
+        <span class="font-display text-lg font-bold">Lazy Mochi</span>
+        <span class="text-[#C8BCB3] dark:text-[#3A3442]">•</span>
+        <span class="font-normal text-[#7B6F67] dark:text-[#A39A93]">© 2026 Lazy Mochi</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 font-medium">
+        <a href="about.html" class="hover:text-[#E57A63] transition-colors">About Us</a>
+        <a href="contact.html" class="text-[#E57A63] font-bold">Contact</a>
+        <a href="dmca.html" class="hover:text-[#E57A63] transition-colors">DMCA</a>
+        <a href="privacy.html" class="hover:text-[#E57A63] transition-colors">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-[#E57A63] transition-colors">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ACCOUNT / AUTH MODAL ==================== -->
+  <div id="utilityModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeUtilityModal()">
+    <div class="bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeUtilityModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#FDF9F3] dark:bg-[#2A2630] text-[#7B6F67] hover:text-[#E57A63] flex items-center justify-center font-bold">✕</button>
+      <div id="utilityModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // Optional: paste your Formspree endpoint URL here (e.g. "https://formspree.io/f/yourcode")
+    // to send messages directly in the background without opening the visitor's email app.
+    const FORMSPREE_ENDPOINT = '';
+    const CONTACT_EMAIL = 'lazymochitl@gmail.com';
+    let lastPreparedMessage = '';
+
+    if (!window.toggleTheme) {
+      window.toggleTheme = function () {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('lazy_mochi_theme', isDark ? 'dark' : 'light');
+        const icon = document.getElementById('themeIcon');
+        if (icon) icon.textContent = isDark ? '🌙' : '☀️';
+      };
+    }
+
+    function escapeHtmlSafe(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function fallbackToast(msg) {
+      if (typeof window.showToast === 'function') {
+        window.showToast(msg);
+        return;
+      }
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'toast-enter pointer-events-auto px-4 py-2.5 rounded-2xl bg-[#2A2320] dark:bg-[#322C38] text-white text-xs font-semibold shadow-lg border border-white/10';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    window.copyContactEmail = async function () {
+      try {
+        await navigator.clipboard.writeText(CONTACT_EMAIL);
+        fallbackToast(`Copied ${CONTACT_EMAIL}`);
+      } catch (e) {
+        fallbackToast(`Email: ${CONTACT_EMAIL}`);
+      }
+    };
+
+    window.copyPreparedMessage = async function () {
+      if (!lastPreparedMessage) return;
+      try {
+        await navigator.clipboard.writeText(lastPreparedMessage);
+        fallbackToast('Message copied! Paste it into your email app.');
+      } catch (e) {
+        fallbackToast('Select and copy the message text manually.');
+      }
+    };
+
+    window.handleTopicChange = function (value) {
+      const notice = document.getElementById('dmcaTopicNotice');
+      if (!notice) return;
+      notice.classList.toggle('hidden', value !== 'Copyright / DMCA');
+    };
+
+    window.updateMessageCount = function () {
+      const textarea = document.getElementById('contactMessage');
+      const counter = document.getElementById('contactCharCount');
+      if (textarea && counter) {
+        counter.textContent = `${textarea.value.length} / 2000`;
+      }
+    };
+
+    function showStatusBox(variant, html) {
+      const box = document.getElementById('contactStatusBox');
+      if (!box) return;
+      const styles = variant === 'success'
+        ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-200'
+        : variant === 'error'
+          ? 'bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-800/60 text-red-800 dark:text-red-200'
+          : 'bg-[#FDF9F3] dark:bg-[#26222B] border-[#EFE4D8] dark:border-[#342F3B] text-[#4F443E] dark:text-[#D5CEC8]';
+      box.className = `rounded-2xl border p-4 space-y-2.5 text-xs ${styles}`;
+      box.innerHTML = html;
+      box.classList.remove('hidden');
+    }
+
+    window.handleContactSubmit = async function (event) {
+      event.preventDefault();
+      const form = document.getElementById('contactForm');
+      const submitBtn = document.getElementById('contactSubmitBtn');
+      if (!form) return;
+
+      const honeypot = (form.querySelector('input[name="_gotcha"]') || {}).value || '';
+      if (honeypot) return;
+
+      const name = (document.getElementById('contactName').value || '').trim();
+      const email = (document.getElementById('contactEmail').value || '').trim();
+      const topic = (document.getElementById('contactTopic').value || '').trim();
+      const reference = (document.getElementById('contactRef').value || '').trim();
+      const message = (document.getElementById('contactMessage').value || '').trim();
+
+      if (!name || !email || !message) {
+        fallbackToast('Please fill in your name, email, and message.');
+        return;
+      }
+
+      const subject = `[Lazy Mochi] ${topic}${reference ? ' — ' + reference : ''}`;
+      const compiledBody = [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Topic: ${topic}`,
+        reference ? `Series / Chapter: ${reference}` : null,
+        '',
+        message
+      ].filter(line => line !== null).join('\n');
+
+      lastPreparedMessage = `To: ${CONTACT_EMAIL}\nSubject: ${subject}\n\n${compiledBody}`;
+
+      // Mode 1: Direct background submission when Formspree endpoint is configured
+      if (FORMSPREE_ENDPOINT.trim()) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
+        }
+        try {
+          const response = await fetch(FORMSPREE_ENDPOINT.trim(), {
+            method: 'POST',
+            headers: {
+              'Accept': 'application/json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              topic,
+              reference: reference || 'N/A',
+              message,
+              _subject: subject
+            })
+          });
+
+          if (response.ok) {
+            form.reset();
+            updateMessageCount();
+            handleTopicChange('General Question');
+            showStatusBox('success', `
+              <div class="font-bold text-sm">Message sent! Thank you for reaching out.</div>
+              <p class="opacity-90 leading-relaxed">We received your note about <strong>${escapeHtmlSafe(topic)}</strong> and will reply to <strong>${escapeHtmlSafe(email)}</strong> within 1–3 business days.</p>
+            `);
+            fallbackToast('Message sent to Lazy Mochi!');
+          } else {
+            throw new Error('Server rejected submission.');
+          }
+        } catch (err) {
+          showStatusBox('error', `
+            <div class="font-bold">Could not send directly right now.</div>
+            <p class="opacity-90 leading-relaxed">You can copy your drafted message below and send it straight to <strong>${escapeHtmlSafe(CONTACT_EMAIL)}</strong>.</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="copyPreparedMessage()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#342F3B] font-semibold text-[#E57A63]">Copy Message</button>
+              <a href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(compiledBody)}" class="px-3 py-1.5 rounded-lg bg-[#E57A63] text-white font-semibold">Open Email App</a>
+            </div>
+          `);
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message';
+          }
+        }
+        return;
+      }
+
+      // Mode 2: Zero-config mailto draft + copyable fallback summary
+      const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(compiledBody)}`;
+      window.location.href = mailtoUrl;
+
+      showStatusBox('info', `
+        <div class="font-bold text-[#2A2320] dark:text-white">Email draft prepared for ${escapeHtmlSafe(CONTACT_EMAIL)}</div>
+        <p class="leading-relaxed">Your email app should open with your message pre-filled. If nothing opened, copy the text below and paste it into any email client.</p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" onclick="copyPreparedMessage()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#342F3B] hover:border-[#E57A63] font-semibold text-[#E57A63] transition-colors">Copy Drafted Message</button>
+          <a href="${escapeHtmlSafe(mailtoUrl)}" class="px-3 py-1.5 rounded-lg bg-[#E57A63] hover:bg-[#D6674F] text-white font-semibold transition-colors">Open Email App Again</a>
+        </div>
+      `);
+      fallbackToast('Email draft ready!');
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const icon = document.getElementById('themeIcon');
+      if (icon && document.documentElement.classList.contains('dark')) icon.textContent = '🌙';
+
+      // Update mode hint if Formspree is configured
+      if (FORMSPREE_ENDPOINT.trim()) {
+        const hint = document.getElementById('contactModeHint');
+        if (hint) {
+          hint.textContent = 'Messages are delivered directly to our inbox—no email app needed.';
+        }
+      }
+
+      // Pre-fill name & email if the reader is signed in locally
+      try {
+        const cachedAuth = JSON.parse(localStorage.getItem('lazy_mochi_auth_cache') || 'null');
+        if (cachedAuth && !cachedAuth.isAnonymous) {
+          const nameInput = document.getElementById('contactName');
+          const emailInput = document.getElementById('contactEmail');
+          if (nameInput && !nameInput.value && cachedAuth.displayName) {
+            nameInput.value = cachedAuth.displayName;
+          }
+          if (emailInput && !emailInput.value && cachedAuth.email) {
+            emailInput.value = cachedAuth.email;
+          }
+        }
+      } catch (e) {}
+
+      // Display live hostname when deployed (skip localhost / private IPs)
+      const host = window.location.hostname;
+      if (host && host !== 'localhost' && host !== '127.0.0.1' && !host.startsWith('192.168.')) {
+        const hostEl = document.getElementById('contactSiteHost');
+        if (hostEl) hostEl.textContent = host;
+      }
+    });
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

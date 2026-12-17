@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DMCA Policy — Lazy Mochi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '.dark'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            display: ['Cormorant Garamond', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+    if (localStorage.getItem('lazy_mochi_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .toast-enter { animation: slideUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-[#FDF9F3] text-[#3A302C] dark:bg-[#161418] dark:text-[#EAE4DE] transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-[#FDF9F3]/95 dark:bg-[#161418]/95 backdrop-blur-md border-b border-[#EFE4D8] dark:border-[#2A2630]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-10 h-8 flex items-center justify-center">
+          <svg viewBox="0 0 120 92" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lazy Mochi Black Cat Icon">
+            <path d="M46 58C46 40 65 30 85 33C103 36 112 50 110 66C108 77 97 82 81 82H48C38 82 32 76 34 67C35 61 40 58 46 58Z" fill="#323034" stroke="#1E1C20" stroke-width="3" stroke-linecap="round"/>
+            <path d="M68 37C81 36 94 41 101 50" stroke="#574B46" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+            <path d="M106 64C112 69 110 81 97 82C86 83 80 77 82 71C84 66 91 66 93 70" fill="#323034" stroke="#1E1C20" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="75" cy="78" rx="7" ry="4.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.5"/>
+            <path d="M21 52C19 37 29 27 45 27C61 27 72 37 70 52C68 65 57 71 45 71C33 71 23 65 21 52Z" fill="#363338" stroke="#1E1C20" stroke-width="3"/>
+            <path d="M23 36L19 19C18.5 17 20.5 15.5 22.5 16.5L36 25" fill="#363338" stroke="#1E1C20" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M24 33L22 22L32 27" fill="#F29B9B"/>
+            <path d="M53 25L65 14C66.8 12.5 69.5 13.8 69 16.2L66 35" fill="#363338" stroke="#1E1C20" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M56 26L65 18L64 31" fill="#F29B9B"/>
+            <path d="M31 67C39 72 53 72 62 66" stroke="#D94E4E" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="46.5" cy="73.5" r="4.5" fill="#F5B841" stroke="#1E1C20" stroke-width="2"/>
+            <line x1="43" y1="73.5" x2="50" y2="73.5" stroke="#1E1C20" stroke-width="1.5"/>
+            <ellipse cx="32" cy="75" rx="9" ry="5.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.6"/>
+            <ellipse cx="57" cy="76" rx="9.5" ry="5.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.6"/>
+            <path d="M29 48C32 52 37 52 40 48" stroke="#181619" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M51 48C54 52 59 52 62 48" stroke="#181619" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="29" cy="54" rx="4.2" ry="2.4" fill="#E87A7A" opacity="0.55"/>
+            <ellipse cx="62" cy="54" rx="4.2" ry="2.4" fill="#E87A7A" opacity="0.55"/>
+            <ellipse cx="45.5" cy="53.5" rx="2.5" ry="1.8" fill="#F4979C"/>
+            <path d="M41.5 56.5C43 58.5 45 58.5 45.5 56.5C46 58.5 48 58.5 49.5 56.5" stroke="#181619" stroke-width="2" stroke-linecap="round"/>
+            <line x1="14" y1="50" x2="23" y2="51" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="13" y1="55" x2="22" y2="55" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="68" y1="51" x2="77" y2="50" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="69" y1="55" x2="78" y2="55" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display text-2xl font-bold tracking-tight text-[#2A2320] dark:text-white group-hover:text-[#E57A63] transition-colors">Lazy Mochi</div>
+          <div class="text-[10.5px] font-medium text-[#E57A63]">Cozy Webnovel Translations</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-xs font-semibold text-[#6E625B] dark:text-[#B5ADA6]">
+        <a href="index.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Home</a>
+        <a href="updates.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Latest Updates</a>
+        <a href="genres.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Genres</a>
+        <a href="rankings.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Rankings</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="md:hidden px-3 py-1.5 rounded-full bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] text-xs font-semibold hover:border-[#E57A63] transition-colors">
+          ← Home
+        </a>
+        <button onclick="toggleTheme()" aria-label="Toggle theme" class="w-11 h-6 rounded-full bg-[#EFE6DC] dark:bg-[#2D2834] border border-[#E2D6C9] dark:border-[#3F3947] p-0.5 flex items-center transition-colors relative shrink-0">
+          <span class="w-5 h-5 rounded-full bg-white dark:bg-[#161418] shadow-xs flex items-center justify-center text-[11px] transform transition-transform duration-300 dark:translate-x-5">
+            <span id="themeIcon">☀️</span>
+          </span>
+        </button>
+        <button id="loginBtn" onclick="openLoginModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] text-xs font-semibold text-[#3A302C] dark:text-[#EAE4DE] transition-colors shrink-0">
+          <svg class="w-4 h-4 text-[#6E625B] dark:text-[#B5ADA6]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" /><path stroke-linecap="round" d="M5 20a7 7 0 0 1 14 0" />
+          </svg>
+          <span id="loginLabel">Log In</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN DMCA CONTENT ==================== -->
+  <main class="flex-1 max-w-[920px] w-full mx-auto px-4 sm:px-6 py-10 space-y-6">
+
+    <!-- Hero Banner -->
+    <section class="rounded-3xl bg-[#FCECE3] dark:bg-[#231E24] border border-[#F5DACE] dark:border-[#342B35] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-white/80 dark:bg-[#1E1B22] text-[#E57A63] border border-[#F5DACE] dark:border-[#3D313C]">
+          ⚖️ Legal &amp; Copyright
+        </span>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#2A2320] dark:text-white leading-tight">
+          DMCA Notice &amp; Takedown Policy
+        </h1>
+        <p class="text-xs sm:text-sm text-[#6E625B] dark:text-[#A89F98]">
+          Digital Millennium Copyright Act compliance for <span id="dmcaSiteName" class="font-semibold text-[#3A302C] dark:text-[#EAE4DE]">Lazy Mochi</span>.
+        </p>
+      </div>
+      <div class="text-[11px] text-[#7B6F67] dark:text-[#A39A93] bg-white/75 dark:bg-[#1E1B22]/90 border border-[#EFE4D8] dark:border-[#322C38] rounded-2xl px-4 py-3 shrink-0 space-y-0.5">
+        <div class="font-bold text-[#2A2320] dark:text-white">Last Updated</div>
+        <div>December 17, 2026</div>
+      </div>
+    </section>
+
+    <!-- Main Policy Card -->
+    <article class="rounded-3xl bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] p-6 sm:p-8 shadow-xs space-y-7 text-sm leading-relaxed text-[#4F443E] dark:text-[#CFC8C2]">
+
+      <!-- Overview -->
+      <section class="space-y-3">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#2A2320] dark:text-white">Copyright Respect Statement</h2>
+        <p>
+          <strong>Lazy Mochi</strong> is an online website service provider as defined in the <strong>Digital Millennium Copyright Act (DMCA)</strong>. We respect intellectual property and copyright laws and take the protection of every copyright owner's rights seriously.
+        </p>
+        <p>
+          If you are the rightful owner of any content displayed on <span id="dmcaSiteHost" class="font-semibold text-[#E57A63]">Lazy Mochi</span> and do not wish for us to display or host that content, please notify us via email at
+          <a href="mailto:lazymochitl@gmail.com?subject=DMCA%20Takedown%20Notice%20-%20Lazy%20Mochi" class="font-semibold text-[#E57A63] underline underline-offset-2 hover:text-[#D6674F]">lazymochitl@gmail.com</a>
+          so that we can promptly identify the material and take appropriate action.
+        </p>
+      </section>
+
+      <!-- Divider -->
+      <hr class="border-[#EFE4D8] dark:border-[#2E2934]" />
+
+      <!-- Required Notice Information -->
+      <section class="space-y-4">
+        <div class="space-y-1">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#2A2320] dark:text-white">Required Information in Your Notice</h2>
+          <p class="text-xs sm:text-sm text-[#6E625B] dark:text-[#A89F98]">
+            We cannot investigate or take action without sufficient details. Please include all of the following items in your DMCA takedown email:
+          </p>
+        </div>
+
+        <ol class="space-y-3">
+          <li class="flex gap-3 p-4 rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B]">
+            <span class="w-6 h-6 rounded-full bg-[#FCECE3] dark:bg-[#3A2B30] text-[#E57A63] text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div class="space-y-0.5">
+              <div class="font-bold text-[#2A2320] dark:text-white text-xs sm:text-sm">Specification of the Copyrighted Work</div>
+              <p class="text-xs text-[#6E625B] dark:text-[#A89F98]">
+                A clear identification and description of the copyrighted work claimed to have been infringed, along with proof or reference to the original publication.
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-3 p-4 rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B]">
+            <span class="w-6 h-6 rounded-full bg-[#FCECE3] dark:bg-[#3A2B30] text-[#E57A63] text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div class="space-y-0.5">
+              <div class="font-bold text-[#2A2320] dark:text-white text-xs sm:text-sm">Exact Infringing URLs</div>
+              <p class="text-xs text-[#6E625B] dark:text-[#A89F98]">
+                If you are reporting multiple copyrighted works in a single email, provide a detailed list containing the exact website URLs on Lazy Mochi where each allegedly infringing piece of content is located.
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-3 p-4 rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B]">
+            <span class="w-6 h-6 rounded-full bg-[#FCECE3] dark:bg-[#3A2B30] text-[#E57A63] text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div class="space-y-0.5">
+              <div class="font-bold text-[#2A2320] dark:text-white text-xs sm:text-sm">Your Contact Information</div>
+              <p class="text-xs text-[#6E625B] dark:text-[#A89F98]">
+                Your full name, telephone number, physical or office mailing address, and a valid email address so our team can contact you regarding your request if necessary.
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-3 p-4 rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B]">
+            <span class="w-6 h-6 rounded-full bg-[#FCECE3] dark:bg-[#3A2B30] text-[#E57A63] text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <div class="space-y-0.5">
+              <div class="font-bold text-[#2A2320] dark:text-white text-xs sm:text-sm">Copyright Owner Verification</div>
+              <p class="text-xs text-[#6E625B] dark:text-[#A89F98]">
+                We expect takedown notices to be submitted directly by the actual copyright owner rather than unrelated third parties or unverified agents. If you are legally authorized to act on behalf of the owner, please include verifiable proof of authorization.
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-3 p-4 rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B]">
+            <span class="w-6 h-6 rounded-full bg-[#FCECE3] dark:bg-[#3A2B30] text-[#E57A63] text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <div class="space-y-0.5">
+              <div class="font-bold text-[#2A2320] dark:text-white text-xs sm:text-sm">Accuracy &amp; Good-Faith Statement</div>
+              <p class="text-xs text-[#6E625B] dark:text-[#A89F98]">
+                A statement confirming that the information written in your notice is accurate, made in good faith, and submitted under penalty of perjury that you are the copyright owner or legally authorized to act on the owner's behalf.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Divider -->
+      <hr class="border-[#EFE4D8] dark:border-[#2E2934]" />
+
+      <!-- Contact Box + One-Click Template -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-[#FCECE3]/70 dark:bg-[#261F25] border border-[#F5DACE] dark:border-[#3A2D36] p-5 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#E57A63]">Designated Contact</div>
+          <div class="text-sm font-bold text-[#2A2320] dark:text-white">Lazy Mochi Copyright Team</div>
+          <div class="text-xs text-[#6E625B] dark:text-[#B5ADA6]">
+            Please send complete DMCA takedown notices to the email address below. Complete requests are typically reviewed within <strong>1–3 business days</strong>.
+          </div>
+          <div class="flex items-center gap-2 bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#342F3B] rounded-xl px-3.5 py-2.5">
+            <span id="dmcaEmailText" class="text-xs sm:text-sm font-bold text-[#2A2320] dark:text-white truncate flex-1">lazymochitl@gmail.com</span>
+            <button type="button" onclick="copyDmcaEmail()" class="px-2.5 py-1 rounded-lg bg-[#FDF9F3] dark:bg-[#2B2630] border border-[#EFE4D8] dark:border-[#3F3846] hover:border-[#E57A63] text-[11px] font-semibold text-[#E57A63] transition-colors shrink-0">
+              Copy
+            </button>
+          </div>
+          <a
+            href="mailto:lazymochitl@gmail.com?subject=DMCA%20Takedown%20Notice%20-%20Lazy%20Mochi&body=1.%20Copyrighted%20Work%20Details%3A%0A%0A2.%20Exact%20Infringing%20URL(s)%20on%20Lazy%20Mochi%3A%0A%0A3.%20Contact%20Information%20(Full%20Name%2C%20Phone%2C%20Address%2C%20Email)%3A%0A%0A4.%20Proof%20of%20Ownership%20%2F%20Authorization%3A%0A%0A5.%20Good-Faith%20Statement%3A%0AI%20state%20under%20penalty%20of%20perjury%20that%20the%20information%20in%20this%20notice%20is%20accurate%20and%20that%20I%20am%20the%20copyright%20owner%20or%20authorized%20to%20act%20on%20the%20owner%27s%20behalf."
+            class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-[#E57A63] hover:bg-[#D6674F] text-white text-xs font-bold transition-colors shadow-xs"
+          >
+            ✉️ Send DMCA Notice via Email
+          </a>
+        </div>
+
+        <div class="rounded-2xl bg-[#FDF9F3] dark:bg-[#26222B] border border-[#EFE4D8] dark:border-[#342F3B] p-5 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-[#6E625B] dark:text-[#B5ADA6]">Quick Email Template</div>
+              <button type="button" onclick="copyDmcaTemplate()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#3F3846] hover:border-[#E57A63] text-[11px] font-semibold text-[#E57A63] transition-colors">
+                Copy Template
+              </button>
+            </div>
+            <pre id="dmcaTemplateBox" class="text-[11px] leading-relaxed font-sans whitespace-pre-wrap text-[#5A4F49] dark:text-[#C5BDB6] bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] rounded-xl p-3">Subject: DMCA Takedown Notice - Lazy Mochi
+
+1. Copyrighted Work: [Title &amp; original source]
+2. Infringing URL(s): [List exact URLs on Lazy Mochi]
+3. Contact Info: [Full Name, Phone, Address, Email]
+4. Ownership Status: [Copyright Owner / Proof of Authority]
+5. Declaration: I declare under penalty of perjury that the information above is accurate and that I am the rightful copyright owner.</pre>
+          </div>
+          <p class="text-[11px] text-[#8C7F77] dark:text-[#A39A93]">
+            Please note that incomplete notices or notices missing exact URLs may delay verification.
+          </p>
+        </div>
+      </section>
+
+      <!-- Removal & Disclaimer -->
+      <section class="space-y-2 text-xs sm:text-sm text-[#6E625B] dark:text-[#A89F98]">
+        <h3 class="text-sm font-extrabold text-[#2A2320] dark:text-white">Review &amp; Takedown Procedure</h3>
+        <p>
+          Once we receive a valid and complete DMCA notice containing all five elements listed above, we will review the claim and, where verified, remove or disable access to the identified material promptly. We may also send a confirmation reply to the contact email provided.
+        </p>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-[#EFE4D8] dark:border-[#2A2630] bg-[#FDF9F3] dark:bg-[#161418] mt-8">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#7B6F67] dark:text-[#A39A93]">
+      <div class="flex items-center gap-2 font-semibold text-[#3A302C] dark:text-[#EAE4DE]">
+        <span class="font-display text-lg font-bold">Lazy Mochi</span>
+        <span class="text-[#C8BCB3] dark:text-[#3A3442]">•</span>
+        <span class="font-normal text-[#7B6F67] dark:text-[#A39A93]">© 2026 Lazy Mochi</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 font-medium">
+        <a href="about.html" class="hover:text-[#E57A63] transition-colors">About Us</a>
+        <a href="contact.html" class="hover:text-[#E57A63] transition-colors">Contact</a>
+        <a href="dmca.html" class="text-[#E57A63] font-bold">DMCA</a>
+        <a href="privacy.html" class="hover:text-[#E57A63] transition-colors">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-[#E57A63] transition-colors">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ACCOUNT / AUTH MODAL ==================== -->
+  <div id="utilityModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeUtilityModal()">
+    <div class="bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeUtilityModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#FDF9F3] dark:bg-[#2A2630] text-[#7B6F67] hover:text-[#E57A63] flex items-center justify-center font-bold">✕</button>
+      <div id="utilityModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    if (!window.toggleTheme) {
+      window.toggleTheme = function () {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('lazy_mochi_theme', isDark ? 'dark' : 'light');
+        const icon = document.getElementById('themeIcon');
+        if (icon) icon.textContent = isDark ? '🌙' : '☀️';
+      };
+    }
+
+    function fallbackToast(msg) {
+      if (typeof window.showToast === 'function') {
+        window.showToast(msg);
+        return;
+      }
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'toast-enter pointer-events-auto px-4 py-2.5 rounded-2xl bg-[#2A2320] dark:bg-[#322C38] text-white text-xs font-semibold shadow-lg border border-white/10';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    window.copyDmcaEmail = async function () {
+      const email = (document.getElementById('dmcaEmailText') || {}).textContent?.trim() || 'lazymochitl@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        fallbackToast(`Copied ${email}`);
+      } catch (e) {
+        fallbackToast(`Email: ${email}`);
+      }
+    };
+
+    window.copyDmcaTemplate = async function () {
+      const text = (document.getElementById('dmcaTemplateBox') || {}).textContent?.trim() || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        fallbackToast('DMCA email template copied!');
+      } catch (e) {
+        fallbackToast('Select and copy the template box manually.');
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const icon = document.getElementById('themeIcon');
+      if (icon && document.documentElement.classList.contains('dark')) icon.textContent = '🌙';
+
+      // Display live hostname when deployed (skip localhost / file://)
+      const host = window.location.hostname;
+      if (host && host !== 'localhost' && host !== '127.0.0.1' && !host.startsWith('192.168.')) {
+        const hostEl = document.getElementById('dmcaSiteHost');
+        if (hostEl) hostEl.textContent = host;
+      }
+    });
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
