@@ -29,18 +29,38 @@
 
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-40 bg-[#FDF9F3]/95 dark:bg-[#161418]/95 backdrop-blur-md border-b border-[#EFE4D8] dark:border-[#2A2630]">
-    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
-        <div class="w-10 h-8 flex items-center justify-center">
-          <svg viewBox="0 0 120 92" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <div class="max-w-[1240px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+    <a href="index.html" class="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink group">
+      <div class="w-9 h-7 sm:w-10 sm:h-8 shrink-0 flex items-center justify-center">
+
+      <!-- Brand Logo & Sleeping Black Cat Mascot -->
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+        <div class="w-11 h-9 flex items-center justify-center mascot-breathe">
+          <svg viewBox="0 0 120 92" class="w-full h-full drop-shadow-xs" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lazy Mochi Black Cat Icon">
             <path d="M46 58C46 40 65 30 85 33C103 36 112 50 110 66C108 77 97 82 81 82H48C38 82 32 76 34 67C35 61 40 58 46 58Z" fill="#323034" stroke="#1E1C20" stroke-width="3" stroke-linecap="round"/>
+            <path d="M68 37C81 36 94 41 101 50" stroke="#574B46" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+            <path d="M106 64C112 69 110 81 97 82C86 83 80 77 82 71C84 66 91 66 93 70" fill="#323034" stroke="#1E1C20" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="75" cy="78" rx="7" ry="4.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.5"/>
             <path d="M21 52C19 37 29 27 45 27C61 27 72 37 70 52C68 65 57 71 45 71C33 71 23 65 21 52Z" fill="#363338" stroke="#1E1C20" stroke-width="3"/>
             <path d="M23 36L19 19C18.5 17 20.5 15.5 22.5 16.5L36 25" fill="#363338" stroke="#1E1C20" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M24 33L22 22L32 27" fill="#F29B9B"/>
             <path d="M53 25L65 14C66.8 12.5 69.5 13.8 69 16.2L66 35" fill="#363338" stroke="#1E1C20" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M56 26L65 18L64 31" fill="#F29B9B"/>
             <path d="M31 67C39 72 53 72 62 66" stroke="#D94E4E" stroke-width="4" stroke-linecap="round"/>
             <circle cx="46.5" cy="73.5" r="4.5" fill="#F5B841" stroke="#1E1C20" stroke-width="2"/>
+            <line x1="43" y1="73.5" x2="50" y2="73.5" stroke="#1E1C20" stroke-width="1.5"/>
+            <ellipse cx="32" cy="75" rx="9" ry="5.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.6"/>
+            <ellipse cx="57" cy="76" rx="9.5" ry="5.5" fill="#3A373C" stroke="#1E1C20" stroke-width="2.6"/>
             <path d="M29 48C32 52 37 52 40 48" stroke="#181619" stroke-width="2.6" stroke-linecap="round"/>
             <path d="M51 48C54 52 59 52 62 48" stroke="#181619" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="29" cy="54" rx="4.2" ry="2.4" fill="#E87A7A" opacity="0.55"/>
+            <ellipse cx="62" cy="54" rx="4.2" ry="2.4" fill="#E87A7A" opacity="0.55"/>
+            <ellipse cx="45.5" cy="53.5" rx="2.5" ry="1.8" fill="#F4979C"/>
+            <path d="M41.5 56.5C43 58.5 45 58.5 45.5 56.5C46 58.5 48 58.5 49.5 56.5" stroke="#181619" stroke-width="2" stroke-linecap="round"/>
+            <line x1="14" y1="50" x2="23" y2="51" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="13" y1="55" x2="22" y2="55" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="68" y1="51" x2="77" y2="50" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="69" y1="55" x2="78" y2="55" stroke="#1E1C20" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="leading-tight">
@@ -49,40 +69,38 @@
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-6 text-[13.5px] font-medium text-[#5A4F49] dark:text-[#C5BDB6]">
-        <a href="index.html" class="hover:text-[#E57A63] transition-colors">Home</a>
-        <a href="updates.html" class="text-[#E57A63] font-semibold transition-colors">Latest Updates</a>
-        <a href="genres.html" class="hover:text-[#E57A63] transition-colors">Genres &amp; Novel List</a>
-        <a href="rankings.html" class="hover:text-[#E57A63] transition-colors">Rankings</a>
-      </nav>
-
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="toggleTheme()" aria-label="Toggle theme" class="w-11 h-6 rounded-full bg-[#EFE6DC] dark:bg-[#2D2834] border border-[#E2D6C9] dark:border-[#3F3947] p-0.5 flex items-center transition-colors relative shrink-0">
-          <span class="w-5 h-5 rounded-full bg-white dark:bg-[#161418] shadow-xs flex items-center justify-center text-[11px] transform transition-transform duration-300 dark:translate-x-5">
-            <span id="themeIcon">☀️</span>
-          </span>
-        </button>
-        <button id="loginBtn" onclick="openLoginModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] text-xs font-semibold text-[#3A302C] dark:text-[#EAE4DE] transition-colors shrink-0">
-          <svg class="w-4 h-4 text-[#6E625B] dark:text-[#B5ADA6]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="8" r="4" /><path stroke-linecap="round" d="M5 20a7 7 0 0 1 14 0" />
-          </svg>
-          <span id="loginLabel">Log In</span>
-        </button>
-        <button onclick="toggleMobileMenu()" aria-label="Open menu" class="lg:hidden p-2 rounded-xl hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] text-[#5A4F49] dark:text-[#C5BDB6]">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
-        </button>
       </div>
-    </div>
-
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#EFE4D8] dark:border-[#2A2630] bg-[#FDF9F3] dark:bg-[#161418] px-4 py-3">
-      <div class="grid grid-cols-4 gap-2 text-xs font-medium text-center">
-        <a href="index.html" class="py-2 rounded-xl hover:bg-[#F3EAE0] dark:hover:bg-[#232027]">Home</a>
-        <a href="updates.html" class="py-2 rounded-xl bg-[#FCECE3] dark:bg-[#2A242D] text-[#E57A63] font-semibold">Updates</a>
-        <a href="genres.html" class="py-2 rounded-xl hover:bg-[#F3EAE0] dark:hover:bg-[#232027]">Genres</a>
-        <a href="rankings.html" class="py-2 rounded-xl hover:bg-[#F3EAE0] dark:hover:bg-[#232027]">Rankings</a>
+      <div class="leading-tight min-w-0">
+        <div class="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#2A2320] dark:text-white group-hover:text-[#E57A63] transition-colors truncate">Lazy Mochi</div>
+        <div class="hidden sm:block text-[10.5px] font-medium text-[#E57A63]">Cozy Webnovel Translations</div>
       </div>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-1 text-xs font-semibold text-[#6E625B] dark:text-[#B5ADA6]">
+      <a href="index.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Home</a>
+      <a href="updates.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Latest Updates</a>
+      <a href="genres.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Genres</a>
+      <a href="rankings.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Rankings</a>
+    </nav>
+
+    <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+      <a href="index.html" aria-label="Home" class="md:hidden px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] text-xs font-semibold hover:border-[#E57A63] transition-colors shrink-0">
+        ← <span class="hidden min-[420px]:inline">Home</span>
+      </a>
+      <button onclick="toggleTheme()" aria-label="Toggle theme" class="w-11 h-6 rounded-full bg-[#EFE6DC] dark:bg-[#2D2834] border border-[#E2D6C9] dark:border-[#3F3947] p-0.5 flex items-center transition-colors relative shrink-0">
+        <span class="w-5 h-5 rounded-full bg-white dark:bg-[#161418] shadow-xs flex items-center justify-center text-[11px] transform transition-transform duration-300 dark:translate-x-5">
+          <span id="themeIcon">☀️</span>
+        </span>
+      </button>
+      <button id="loginBtn" onclick="openLoginModal()" class="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] text-xs font-semibold text-[#3A302C] dark:text-[#EAE4DE] transition-colors shrink-0">
+        <svg class="w-4 h-4 text-[#6E625B] dark:text-[#B5ADA6] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" /><path stroke-linecap="round" d="M5 20a7 7 0 0 1 14 0" />
+        </svg>
+        <span id="loginLabel" class="hidden sm:inline">Log In</span>
+      </button>
     </div>
-  </header>
+  </div>
+</header>
 
   <!-- ==================== MAIN LATEST UPDATES VIEW ==================== -->
   <main class="flex-1 max-w-[1100px] w-full mx-auto px-4 sm:px-6 py-8 space-y-6">

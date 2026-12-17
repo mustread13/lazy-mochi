@@ -31,8 +31,10 @@
 
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-40 bg-[#FDF9F3]/95 dark:bg-[#161418]/95 backdrop-blur-md border-b border-[#EFE4D8] dark:border-[#2A2630]">
-    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      
+  <div class="max-w-[1240px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+    <a href="index.html" class="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink group">
+      <div class="w-9 h-7 sm:w-10 sm:h-8 shrink-0 flex items-center justify-center">
+
       <!-- Brand Logo & Sleeping Black Cat Mascot -->
       <a href="index.html" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
         <div class="w-11 h-9 flex items-center justify-center mascot-breathe">
@@ -69,78 +71,38 @@
         </div>
       </a>
 
-      <!-- Center Desktop Nav Links -->
-      <nav class="hidden lg:flex items-center gap-6 text-[13.5px] font-medium text-[#5A4F49] dark:text-[#C5BDB6]">
-        <a href="index.html" class="text-[#E57A63] font-semibold transition-colors">Home</a>
-        <a href="updates.html" class="hover:text-[#E57A63] transition-colors">Latest Updates</a>
-        <a href="genres.html" class="hover:text-[#E57A63] transition-colors">Genres &amp; Novel List</a>
-        <a href="rankings.html" class="hover:text-[#E57A63] transition-colors">Rankings</a>
-      </nav>
-
-      <!-- Right Search & Utility Controls -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <div class="relative hidden sm:block w-44 md:w-56">
-          <span class="absolute inset-y-0 left-3 flex items-center text-[#9B8E85] pointer-events-none">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" stroke-linecap="round" />
-            </svg>
-          </span>
-          <input
-            id="searchInput"
-            type="text"
-            oninput="handleSearch(this.value)"
-            placeholder="Search novels, tags, authors..."
-            class="w-full pl-8 pr-7 py-1.5 text-xs rounded-full bg-white dark:bg-[#232027] border border-[#E6DCD2] dark:border-[#342F3B] text-[#3A302C] dark:text-[#EAE4DE] placeholder-[#A2958C] focus:outline-none focus:border-[#E57A63] transition-colors"
-          />
-          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-2.5 items-center text-[#9B8E85] hover:text-[#E57A63] text-xs" title="Clear search">✕</button>
-        </div>
-
-        <button onclick="toggleTheme()" aria-label="Toggle theme" class="w-11 h-6 rounded-full bg-[#EFE6DC] dark:bg-[#2D2834] border border-[#E2D6C9] dark:border-[#3F3947] p-0.5 flex items-center transition-colors relative shrink-0">
-          <span class="w-5 h-5 rounded-full bg-white dark:bg-[#161418] shadow-xs flex items-center justify-center text-[11px] transform transition-transform duration-300 dark:translate-x-5">
-            <span id="themeIcon">☀️</span>
-          </span>
-        </button>
-
-        <div class="relative">
-          <button onclick="toggleNotifications()" aria-label="Notifications" class="p-2 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] text-[#5A4F49] dark:text-[#C5BDB6] transition-colors relative">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 1 1-6 0v-1m6 0H9" />
-            </svg>
-            <span id="notifDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#E57A63]"></span>
-          </button>
-          <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-white dark:bg-[#1F1C24] border border-[#EFE4D8] dark:border-[#322C38] shadow-xl p-3.5 z-50">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-[#2A2320] dark:text-white">New Chapter Releases</span>
-              <button onclick="markNotifsRead()" class="text-[11px] text-[#E57A63] hover:underline">Mark read</button>
-            </div>
-            <div id="notifList" class="space-y-2 text-xs"></div>
-          </div>
-        </div>
-
-        <button id="loginBtn" onclick="openLoginModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] text-xs font-semibold text-[#3A302C] dark:text-[#EAE4DE] transition-colors shrink-0">
-          <svg class="w-4 h-4 text-[#6E625B] dark:text-[#B5ADA6]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="8" r="4" /><path stroke-linecap="round" d="M5 20a7 7 0 0 1 14 0" />
-          </svg>
-          <span id="loginLabel">Log In</span>
-        </button>
-
-        <button onclick="toggleMobileMenu()" aria-label="Open menu" class="lg:hidden p-2 rounded-xl hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] text-[#5A4F49] dark:text-[#C5BDB6]">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
-        </button>
       </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#EFE4D8] dark:border-[#2A2630] bg-[#FDF9F3] dark:bg-[#161418] px-4 py-3 space-y-3">
-      <input type="text" oninput="handleSearch(this.value)" placeholder="Search novels, tags, authors..." class="w-full px-3.5 py-2 text-xs rounded-full bg-white dark:bg-[#232027] border border-[#E6DCD2] dark:border-[#342F3B]" />
-      <div class="grid grid-cols-4 gap-2 text-xs font-medium text-center">
-        <a href="index.html" class="py-2 rounded-xl bg-[#FCECE3] dark:bg-[#2A242D] text-[#E57A63] font-semibold">Home</a>
-        <a href="updates.html" class="py-2 rounded-xl hover:bg-[#F3EAE0] dark:hover:bg-[#232027]">Updates</a>
-        <a href="genres.html" class="py-2 rounded-xl hover:bg-[#F3EAE0] dark:hover:bg-[#232027]">Genres</a>
-        <a href="rankings.html" class="py-2 rounded-xl hover:bg-[#F3EAE0] dark:hover:bg-[#232027]">Rankings</a>
+      <div class="leading-tight min-w-0">
+        <div class="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#2A2320] dark:text-white group-hover:text-[#E57A63] transition-colors truncate">Lazy Mochi</div>
+        <div class="hidden sm:block text-[10.5px] font-medium text-[#E57A63]">Cozy Webnovel Translations</div>
       </div>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-1 text-xs font-semibold text-[#6E625B] dark:text-[#B5ADA6]">
+      <a href="index.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Home</a>
+      <a href="updates.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Latest Updates</a>
+      <a href="genres.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Genres</a>
+      <a href="rankings.html" class="px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] hover:text-[#E57A63] transition-colors">Rankings</a>
+    </nav>
+
+    <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+      <a href="index.html" aria-label="Home" class="md:hidden px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1E1B22] border border-[#EFE4D8] dark:border-[#322C38] text-xs font-semibold hover:border-[#E57A63] transition-colors shrink-0">
+        ← <span class="hidden min-[420px]:inline">Home</span>
+      </a>
+      <button onclick="toggleTheme()" aria-label="Toggle theme" class="w-11 h-6 rounded-full bg-[#EFE6DC] dark:bg-[#2D2834] border border-[#E2D6C9] dark:border-[#3F3947] p-0.5 flex items-center transition-colors relative shrink-0">
+        <span class="w-5 h-5 rounded-full bg-white dark:bg-[#161418] shadow-xs flex items-center justify-center text-[11px] transform transition-transform duration-300 dark:translate-x-5">
+          <span id="themeIcon">☀️</span>
+        </span>
+      </button>
+      <button id="loginBtn" onclick="openLoginModal()" class="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full hover:bg-[#F3EAE0] dark:hover:bg-[#26222B] text-xs font-semibold text-[#3A302C] dark:text-[#EAE4DE] transition-colors shrink-0">
+        <svg class="w-4 h-4 text-[#6E625B] dark:text-[#B5ADA6] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" /><path stroke-linecap="round" d="M5 20a7 7 0 0 1 14 0" />
+        </svg>
+        <span id="loginLabel" class="hidden sm:inline">Log In</span>
+      </button>
     </div>
-  </header>
+  </div>
+</header>
 
   <!-- ==================== MAIN HOME PORTAL VIEW ==================== -->
   <main class="flex-1 max-w-[1240px] w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
